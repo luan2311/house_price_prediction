@@ -1,0 +1,8 @@
+=== KẾT QUẢ ĐÁNH GIÁ CUỐI CÙNG TRÊN TẬP TEST ===
+Mô hình được chọn: XGBoost
+Chế độ xử lý target: original
+R2 Score: 0.539256
+MAE: 0.698581 tỷ đồng
+RMSE: 0.902089 tỷ đồng
+MAPE: 21.2330%
+MedAE: 0.552667 tỷ đồng

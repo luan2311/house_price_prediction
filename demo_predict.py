@@ -4,7 +4,7 @@ import pickle
 import numpy as np
 import pandas as pd
 
-# Reconfigure stdout for Vietnamese support in console mode
+# Hỗ trợ hiển thị tiếng Việt trong console Windows
 sys.stdout.reconfigure(encoding='utf-8')
 
 MODEL_PATH = os.path.join('Output', 'best_model.pkl')
@@ -21,51 +21,101 @@ with open(MODEL_PATH, 'rb') as f:
 pipeline = saved_data['pipeline']
 features = saved_data['features']
 model_name = saved_data['model_name']
+target_mode = saved_data.get('target_mode', 'original')
 
-# Phân tích các category từ danh sách feature
+# Phân tích các category từ danh sách feature để đưa vào Dropdown
 districts = []
 house_types = []
 legals = []
 
 for feat in features:
-    if feat.startswith('Quận_'):
-        districts.append(feat.replace('Quận_', ''))
-    elif feat.startswith('Loại hình nhà ở_'):
-        house_types.append(feat.replace('Loại hình nhà ở_', ''))
-    elif feat.startswith('Giấy tờ pháp lý_'):
-        legals.append(feat.replace('Giấy tờ pháp lý_', ''))
+    # Tìm các đặc trưng gốc (không chứa ký tự tương tác 'x')
+    if ' x ' not in feat:
+        if feat.startswith('Quận_'):
+            districts.append(feat.replace('Quận_', ''))
+        elif feat.startswith('Loại hình nhà ở_'):
+            house_types.append(feat.replace('Loại hình nhà ở_', ''))
+        elif feat.startswith('Giấy tờ pháp lý_'):
+            legals.append(feat.replace('Giấy tờ pháp lý_', ''))
 
-# Sắp xếp cho đẹp mắt
+# Sắp xếp danh sách
 districts = sorted(list(set(districts)))
 house_types = sorted(list(set(house_types)))
 legals = sorted(list(set(legals)))
 
 def predict_house_price(area, bedrooms, district, house_type, legal):
     """
-    Tạo dataframe 1 dòng chứa đầy đủ các features của mô hình và dự đoán giá
+    Tái tạo chính xác các bước Feature Engineering trên 1 dòng dữ liệu nhập vào
+    và dự báo giá sử dụng Pipeline đã được huấn luyện.
     """
-    # Khởi tạo dataframe 1 dòng toàn số 0
-    input_data = pd.DataFrame(0, index=[0], columns=features)
+    # Khởi tạo từ điển chứa toàn bộ 207 features với giá trị 0
+    input_dict = {feat: 0 for feat in features}
     
-    # Gán các giá trị số
-    input_data['Diện tích'] = float(area)
-    input_data['Số phòng ngủ'] = float(bedrooms)
+    # 1. Gán các đặc trưng liên tục gốc
+    input_dict['Diện tích'] = float(area)
+    input_dict['Số phòng ngủ'] = float(bedrooms)
     
-    # Gán 1 cho các cột dummy được chọn
-    district_col = f"Quận_{district}"
+    # 2. Dien_tich_moi_phong
+    beds_safe = float(bedrooms) if float(bedrooms) > 0 else 1.0
+    input_dict['Dien_tich_moi_phong'] = float(area) / beds_safe
+    
+    # 3. Binned Diện tích
+    if float(area) < 35:
+        input_dict['Nhóm diện tích_nhỏ'] = 1
+    elif float(area) <= 50:
+        input_dict['Nhóm diện tích_trung bình'] = 1
+    else:
+        input_dict['Nhóm diện tích_lớn'] = 1
+        
+    # 4. Binned Số phòng ngủ
+    if float(bedrooms) <= 2:
+        input_dict['Nhóm phòng ngủ_nhỏ'] = 1
+    elif float(bedrooms) <= 4:
+        input_dict['Nhóm phòng ngủ_trung bình'] = 1
+    else:
+        input_dict['Nhóm phòng ngủ_lớn'] = 1
+        
+    # 5. Thiết lập biến One-Hot
+    dist_col = f"Quận_{district}"
     type_col = f"Loại hình nhà ở_{house_type}"
     legal_col = f"Giấy tờ pháp lý_{legal}"
     
-    if district_col in input_data.columns:
-        input_data[district_col] = 1
-    if type_col in input_data.columns:
-        input_data[type_col] = 1
-    if legal_col in input_data.columns:
-        input_data[legal_col] = 1
+    if dist_col in input_dict:
+        input_dict[dist_col] = 1
+    if type_col in input_dict:
+        input_dict[type_col] = 1
+    if legal_col in input_dict:
+        input_dict[legal_col] = 1
         
+    # 6. Thiết lập các Interaction Features
+    # Tương tác Diện tích x Quận/Huyện
+    int_dist_col = f"Diện tích x Quận_{district}"
+    if int_dist_col in input_dict:
+        input_dict[int_dist_col] = float(area)
+        
+    # Tương tác Loại hình x Quận/Huyện
+    int_type_col = f"Loại hình nhà ở_{house_type} x Quận_{district}"
+    if int_type_col in input_dict:
+        input_dict[int_type_col] = 1
+        
+    # Tương tác Pháp lý x Quận/Huyện
+    int_legal_col = f"Giấy tờ pháp lý_{legal} x Quận_{district}"
+    if int_legal_col in input_dict:
+        input_dict[int_legal_col] = 1
+        
+    # Chuyển đổi thành DataFrame với đúng thứ tự cột khi train
+    input_df = pd.DataFrame([input_dict])[features]
+    
     # Dự đoán
-    pred_price = pipeline.predict(input_data)[0]
-    return max(0.0, pred_price) # Tránh giá âm (nếu có)
+    pred_raw = pipeline.predict(input_df)[0]
+    
+    # Biến đổi ngược nếu mô hình chạy log target
+    if target_mode == 'log':
+        pred_price = np.expm1(pred_raw)
+    else:
+        pred_price = pred_raw
+        
+    return max(0.0, pred_price)
 
 def format_price(ty_vnd):
     """
@@ -86,7 +136,7 @@ def format_price(ty_vnd):
 def run_cli():
     print("=" * 60)
     print(" CHƯƠNG TRÌNH DỰ BÁO GIÁ NHÀ HÀ NỘI (CLI MODE)")
-    print(f" Sử dụng mô hình: {model_name}")
+    print(f" Sử dụng mô hình: {model_name} (Target: {target_mode})")
     print("=" * 60)
     
     while True:
@@ -187,16 +237,16 @@ try:
             
             header_label = tk.Label(
                 header_frame, 
-                text="DỰ BÁO GIÁ NHÀ HÀ NỘI", 
+                text="DỰ BÁO GIÁ NHÀ HÀ NỘI (BẢN CẢI TIẾN)", 
                 fg="white", 
                 bg=self.PRIMARY_COLOR,
-                font=("Helvetica", 16, "bold")
+                font=("Helvetica", 14, "bold")
             )
             header_label.pack(pady=10)
             
             model_info_label = tk.Label(
                 header_frame, 
-                text=f"Mô hình: {model_name} (ML Regressor)", 
+                text=f"Mô hình: {model_name} | Target: {target_mode}", 
                 fg="#ffc107", 
                 bg=self.PRIMARY_COLOR,
                 font=("Helvetica", 9, "italic")
@@ -272,7 +322,7 @@ try:
             # Result Frame
             self.result_frame = tk.LabelFrame(
                 form_frame, 
-                text=" Kết quả dự báo của mô hình ", 
+                text=" Kết quả dự báo của mô hình cải tiến ", 
                 bg=self.BG_COLOR, 
                 fg=self.PRIMARY_COLOR, 
                 font=("Helvetica", 10, "bold"),
@@ -352,18 +402,15 @@ try:
         root.mainloop()
 
 except ImportError:
-    # Nếu không thể import tkinter (vd chạy trên server không có màn hình), chạy chế độ CLI
     print("Cảnh báo: Không thể import thư viện đồ họa tkinter (do chạy trong môi trường không hỗ trợ GUI).")
     print("Chuyển sang chế độ dòng lệnh (CLI)...\n")
     run_gui = run_cli
 
 if __name__ == "__main__":
-    # Mặc định cố gắng mở GUI. Nếu có tham số --cli hoặc GUI lỗi thì chạy CLI
     if len(sys.argv) > 1 and sys.argv[1] == '--cli':
         run_cli()
     else:
         try:
-            # Kiểm tra xem có thể khởi tạo giao diện đồ họa không
             import tkinter as tk
             root = tk.Tk()
             root.destroy()
