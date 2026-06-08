@@ -5,15 +5,20 @@ import numpy as np
 import pandas as pd
 import warnings
 
-# Tắt các cảnh báo của thư viện trong quá trình dự báo
+# Tắt các cảnh báo không cần thiết
 warnings.filterwarnings('ignore')
 
-# Hỗ trợ hiển thị tiếng Việt trong console Windows
+# Hỗ trợ hiển thị tiếng Việt trên terminal Windows
 sys.stdout.reconfigure(encoding='utf-8')
 
-MODEL_PATH = os.path.join('Output', 'best_model.pkl')
+# Import các cấu hình và mô-đun dùng chung từ src package
+from src.config import OUTPUT_DIR
+from src.feature_engineering import reconstruct_features_for_row
+from src.model_pipelines import predict_with_packaged_model
 
-# 1. ĐỌC MÔ HÌNH VÀ PARSE CÁC DANH SÁCH LỰA CHỌN TỪ FEATURE
+MODEL_PATH = os.path.join(OUTPUT_DIR, 'best_model.pkl')
+
+# 1. ĐỌC MÔ HÌNH VÀ CÁC THUỘC TÍNH PHÂN LOẠI
 if not os.path.exists(MODEL_PATH):
     print(f"LỖI: Không tìm thấy file mô hình tại '{MODEL_PATH}'.")
     print("Vui lòng chạy file 'train_model.py' trước để huấn luyện và lưu mô hình.")
@@ -24,13 +29,12 @@ with open(MODEL_PATH, 'rb') as f:
 
 features = saved_data['features']
 
-# Phân tích các category từ danh sách feature để đưa vào Dropdown
+# Phân tích danh sách đặc trưng phân loại để tạo Dropdown chọn
 districts = []
 house_types = []
 legals = []
 
 for feat in features:
-    # Tìm các đặc trưng gốc (không chứa ký tự tương tác 'x')
     if ' x ' not in feat:
         if feat.startswith('Quận_'):
             districts.append(feat.replace('Quận_', ''))
@@ -39,174 +43,23 @@ for feat in features:
         elif feat.startswith('Giấy tờ pháp lý_'):
             legals.append(feat.replace('Giấy tờ pháp lý_', ''))
 
-# Sắp xếp danh sách
 districts = sorted(list(set(districts)))
 house_types = sorted(list(set(house_types)))
 legals = sorted(list(set(legals)))
 
 def predict_house_price(area, bedrooms, district, house_type, legal, use_r2_mode=False):
     """
-    Tái tạo chính xác các bước Feature Engineering trên 1 dòng dữ liệu nhập vào
-    và dự báo giá sử dụng Pipeline đã được huấn luyện.
+    Tái tạo đặc trưng và dự báo giá sử dụng mô-đun nghiệp vụ đã tách biệt.
     """
-    # Lựa chọn mô hình theo chế độ
+    # Gọi hàm tái tạo đặc trưng từ mô-đun dùng chung
+    input_df = reconstruct_features_for_row(area, bedrooms, district, house_type, legal, features)
+    
+    # Chọn gói mô hình tương ứng chế độ tối ưu
     model_pkg = saved_data['best_r2_rmse'] if use_r2_mode else saved_data['best_mae_mape']
     
-    # Khởi tạo từ điển chứa toàn bộ features với giá trị 0
-    input_dict = {feat: 0.0 for feat in features}
-    
-    # 1. Gán các đặc trưng liên tục gốc
-    area_val = float(area)
-    bedrooms_val = float(bedrooms)
-    input_dict['Diện tích'] = area_val
-    input_dict['Số phòng ngủ'] = bedrooms_val
-    
-    # 2. Dien_tich_moi_phong
-    beds_safe = bedrooms_val if bedrooms_val > 0 else 1.0
-    input_dict['Dien_tich_moi_phong'] = area_val / beds_safe
-    
-    # 3. log_dien_tich & sqrt_dien_tich
-    log_area = np.log1p(area_val)
-    input_dict['log_dien_tich'] = log_area
-    input_dict['sqrt_dien_tich'] = np.sqrt(area_val)
-    
-    # 4. Nhóm diện tích nâng cao
-    input_dict['Nhóm diện tích_<30'] = 1.0 if area_val < 30 else 0.0
-    input_dict['Nhóm diện tích_30-40'] = 1.0 if 30 <= area_val < 40 else 0.0
-    input_dict['Nhóm diện tích_40-50'] = 1.0 if 40 <= area_val < 50 else 0.0
-    input_dict['Nhóm diện tích_50-70'] = 1.0 if 50 <= area_val < 70 else 0.0
-    input_dict['Nhóm diện tích_>70'] = 1.0 if area_val >= 70 else 0.0
-    
-    # 5. Nhóm số phòng ngủ nâng cao
-    input_dict['Nhóm phòng ngủ_1'] = 1.0 if bedrooms_val == 1 else 0.0
-    input_dict['Nhóm phòng ngủ_2'] = 1.0 if bedrooms_val == 2 else 0.0
-    input_dict['Nhóm phòng ngủ_3'] = 1.0 if bedrooms_val == 3 else 0.0
-    input_dict['Nhóm phòng ngủ_4+'] = 1.0 if bedrooms_val >= 4 else 0.0
-    
-    # 6. Thiết lập biến One-Hot
-    dist_col = f"Quận_{district}"
-    type_col = f"Loại hình nhà ở_{house_type}"
-    legal_col = f"Giấy tờ pháp lý_{legal}"
-    
-    if dist_col in input_dict:
-        input_dict[dist_col] = 1.0
-    if type_col in input_dict:
-        input_dict[type_col] = 1.0
-    if legal_col in input_dict:
-        input_dict[legal_col] = 1.0
-        
-    # 7. Thiết lập các Interaction Features
-    int_dist_col = f"Diện tích x {dist_col}"
-    if int_dist_col in input_dict:
-        input_dict[int_dist_col] = area_val
-        
-    int_log_dist_col = f"log_dien_tich x {dist_col}"
-    if int_log_dist_col in input_dict:
-        input_dict[int_log_dist_col] = log_area
-        
-    int_type_dist_col = f"{type_col} x {dist_col}"
-    if int_type_dist_col in input_dict:
-        input_dict[int_type_dist_col] = 1.0
-        
-    int_legal_dist_col = f"{legal_col} x {dist_col}"
-    if int_legal_dist_col in input_dict:
-        input_dict[int_legal_dist_col] = 1.0
-        
-    int_beds_type_col = f"Số phòng ngủ x {type_col}"
-    if int_beds_type_col in input_dict:
-        input_dict[int_beds_type_col] = bedrooms_val
-        
-    # Chuyển đổi thành DataFrame với đúng thứ tự cột khi train
-    input_df = pd.DataFrame([input_dict])[features]
-    
-    # Thực hiện dự báo dựa trên loại pipeline được lưu
-    model_type = model_pkg['type']
-    target_mode = model_pkg.get('target_mode', 'original')
-    
-    if model_type == 'base':
-        pipe = model_pkg['pipeline']
-        pred_raw = pipe.predict(input_df)[0]
-        if target_mode == 'log':
-            pred_price = np.expm1(pred_raw)
-        else:
-            pred_price = pred_raw
-            
-    elif model_type == 'unit_price':
-        pipe = model_pkg['pipeline']
-        pred_unit_raw = pipe.predict(input_df)[0]
-        if target_mode == 'log':
-            pred_unit = np.expm1(pred_unit_raw)
-        else:
-            pred_unit = pred_unit_raw
-        pred_price = pred_unit * area_val
-        
-    elif model_type == 'residual_corrected':
-        pipe_base = model_pkg['pipeline']
-        resid_model = model_pkg['resid_model']
-        bin_edges = model_pkg['bin_edges']
-        
-        pred_base_raw = pipe_base.predict(input_df)[0]
-        if target_mode == 'log':
-            pred_base = np.expm1(pred_base_raw)
-        else:
-            pred_base = pred_base_raw
-            
-        X_res = input_df.copy()
-        X_res['pred_base'] = pred_base
-        X_res['pred_base_binned'] = pd.cut(pd.Series([pred_base]), bins=bin_edges, labels=False, include_lowest=True).iloc[0]
-        
-        res_features = list(features) + ['pred_base', 'pred_base_binned']
-        X_res = X_res[res_features]
-        
-        pred_resid = resid_model.predict(X_res)[0]
-        pred_price = pred_base + pred_resid
-        
-    elif model_type == 'segmented':
-        segmented_pipes = model_pkg['segmented_pipes']
-        q33 = model_pkg['q33']
-        q66 = model_pkg['q66']
-        pipe_base = model_pkg['pipe_base']
-        
-        pred_base_raw = pipe_base.predict(input_df)[0]
-        if target_mode == 'log':
-            pred_base = np.expm1(pred_base_raw)
-        else:
-            pred_base = pred_base_raw
-            
-        if pred_base < q33:
-            seg_i = 0
-        elif pred_base <= q66:
-            seg_i = 1
-        else:
-            seg_i = 2
-            
-        pred_seg_raw = segmented_pipes[seg_i].predict(input_df)[0]
-        if target_mode == 'log':
-            pred_price = np.expm1(pred_seg_raw)
-        else:
-            pred_price = pred_seg_raw
-            
-    elif model_type == 'stacking':
-        stack_models = model_pkg['stack_models']
-        meta_model = model_pkg['meta_model']
-        best_target_modes = model_pkg['best_target_modes']
-        
-        preds_dict = {}
-        for m_name, pipe in stack_models.items():
-            pred_raw = pipe.predict(input_df)[0]
-            if best_target_modes.get(m_name, 'log') == 'log':
-                pred_val = np.expm1(pred_raw)
-            else:
-                pred_val = pred_raw
-            preds_dict[m_name] = pred_val
-            
-        X_meta = pd.DataFrame([preds_dict])
-        pred_price = meta_model.predict(X_meta)[0]
-        
-    else:
-        pred_price = 0.0
-        
-    return max(0.0, pred_price)
+    # Thực hiện dự báo qua hàm dùng chung
+    price = predict_with_packaged_model(model_pkg, input_df)
+    return price
 
 def format_price(ty_vnd):
     """
