@@ -1,240 +1,240 @@
 Feature,Importance
-"Loại hình nhà ở_Nhà ngõ, hẻm x Quận_Quận Hà Đông",0.09552067
-Số phòng ngủ,0.056334782
-Quận_Huyện Sóc Sơn,0.052014455
-Quận_Huyện Đan Phượng,0.044726755
-"Loại hình nhà ở_Nhà ngõ, hẻm x Quận_Quận Hoàng Mai",0.043589376
-"Loại hình nhà ở_Nhà ngõ, hẻm",0.038744573
-Quận_Quận Thanh Xuân,0.034019653
-"Loại hình nhà ở_Nhà ngõ, hẻm x Quận_Huyện Thanh Trì",0.029236272
-"Loại hình nhà ở_Nhà ngõ, hẻm x Quận_Quận Long Biên",0.028438555
-"Loại hình nhà ở_Nhà ngõ, hẻm x Quận_Huyện Đông Anh",0.027875628
-Quận_Quận Nam Từ Liêm,0.027809044
-Quận_Quận Hoàng Mai,0.024301726
-Quận_Quận Tây Hồ,0.02229403
-Diện tích x Quận_Quận Đống Đa,0.022213023
-Diện tích,0.020058483
-Giấy tờ pháp lý_Không rõ x Quận_Huyện Gia Lâm,0.019631589
-Quận_Huyện Phúc Thọ,0.018506994
-Diện tích x Quận_Quận Cầu Giấy,0.017335828
-Diện tích x Quận_Quận Ba Đình,0.017212855
-Quận_Quận Hai Bà Trưng,0.016671406
-Giấy tờ pháp lý_Đang chờ sổ,0.014978551
-Diện tích x Quận_Huyện Gia Lâm,0.014300027
-Quận_Huyện Thạch Thất,0.014070769
-Giấy tờ pháp lý_Đã có sổ x Quận_Quận Hoàng Mai,0.012613816
-Diện tích x Quận_Huyện Thanh Trì,0.012517664
-"Loại hình nhà ở_Nhà ngõ, hẻm x Quận_Quận Bắc Từ Liêm",0.011777848
-Quận_Quận Hoàn Kiếm,0.011768683
-Giấy tờ pháp lý_Đã có sổ x Quận_Huyện Thanh Trì,0.011276208
-Diện tích x Quận_Quận Thanh Xuân,0.0107708555
-Quận_Quận Cầu Giấy,0.010252967
-"Loại hình nhà ở_Nhà mặt phố, mặt tiền x Quận_Huyện Thanh Trì",0.009889046
-Diện tích x Quận_Quận Tây Hồ,0.008229367
-Quận_Thị xã Sơn Tây,0.0077510187
-Giấy tờ pháp lý_Đã có sổ x Quận_Quận Bắc Từ Liêm,0.006941835
-"Loại hình nhà ở_Nhà ngõ, hẻm x Quận_Quận Hai Bà Trưng",0.006259165
-sqrt_dien_tich,0.0058496264
-"Loại hình nhà ở_Nhà mặt phố, mặt tiền x Quận_Quận Hoàng Mai",0.0058294195
-Giấy tờ pháp lý_Đã có sổ x Quận_Quận Long Biên,0.005805016
-Diện tích x Quận_Quận Hai Bà Trưng,0.005765215
-Diện tích x Quận_Quận Long Biên,0.0055510956
-log_dien_tich,0.0048127477
-Quận_Quận Hà Đông,0.0047537247
-Giấy tờ pháp lý_Đã có sổ x Quận_Quận Ba Đình,0.0045302776
-"Loại hình nhà ở_Nhà mặt phố, mặt tiền x Quận_Quận Hai Bà Trưng",0.0043888725
-"Loại hình nhà ở_Nhà mặt phố, mặt tiền",0.0041588503
-"Loại hình nhà ở_Nhà ngõ, hẻm x Quận_Huyện Hoài Đức",0.004016807
-"Loại hình nhà ở_Nhà mặt phố, mặt tiền x Quận_Quận Hà Đông",0.003958555
-Quận_Quận Bắc Từ Liêm,0.003909337
-"Loại hình nhà ở_Nhà ngõ, hẻm x Quận_Quận Ba Đình",0.0037770432
-"Loại hình nhà ở_Nhà mặt phố, mặt tiền x Quận_Quận Đống Đa",0.0036456424
-Giấy tờ pháp lý_Không rõ x Quận_Quận Thanh Xuân,0.003410693
-Diện tích x Quận_Huyện Hoài Đức,0.0033973907
-Diện tích x Quận_Quận Hà Đông,0.0032926637
-Giấy tờ pháp lý_Đã có sổ x Quận_Quận Cầu Giấy,0.003266093
-Giấy tờ pháp lý_Không rõ x Quận_Quận Tây Hồ,0.0032423574
-Giấy tờ pháp lý_Đã có sổ x Quận_Quận Hoàn Kiếm,0.0032360326
-Giấy tờ pháp lý_Đã có sổ x Quận_Quận Tây Hồ,0.0030032012
-Loại hình nhà ở_Nhà phố liền kề,0.00298137
-Diện tích x Quận_Quận Bắc Từ Liêm,0.0029738282
-Giấy tờ pháp lý_Không rõ x Quận_Huyện Thanh Trì,0.0029470865
-Diện tích x Quận_Huyện Thanh Oai,0.0028362442
-Giấy tờ pháp lý_Không rõ x Quận_Quận Hai Bà Trưng,0.0028048349
-Diện tích x Quận_Quận Hoàng Mai,0.002745743
-Diện tích x Quận_Quận Nam Từ Liêm,0.0027184864
-Loại hình nhà ở_Nhà phố liền kề x Quận_Quận Hoàng Mai,0.0026430201
-"Loại hình nhà ở_Nhà ngõ, hẻm x Quận_Quận Nam Từ Liêm",0.002538567
-Quận_Quận Long Biên,0.0024453423
-Quận_Huyện Gia Lâm,0.0024313654
-"Loại hình nhà ở_Nhà mặt phố, mặt tiền x Quận_Quận Ba Đình",0.0022689628
-"Loại hình nhà ở_Nhà ngõ, hẻm x Quận_Quận Thanh Xuân",0.0022466267
-Giấy tờ pháp lý_Không rõ,0.0022330228
-Nhóm phòng ngủ_2,0.0020752363
-Giấy tờ pháp lý_Không rõ x Quận_Quận Long Biên,0.0020680095
-Giấy tờ pháp lý_Không rõ x Quận_Quận Đống Đa,0.0020400456
-Giấy tờ pháp lý_Đang chờ sổ x Quận_Quận Hoàng Mai,0.0020271197
-Giấy tờ pháp lý_Đang chờ sổ x Quận_Quận Thanh Xuân,0.0020098677
-Quận_Huyện Thường Tín,0.0017996287
-Số phòng ngủ x Loại hình nhà ở_Nhà phố liền kề,0.0017578978
-Loại hình nhà ở_Nhà phố liền kề x Quận_Quận Hai Bà Trưng,0.0016844058
-"Loại hình nhà ở_Nhà mặt phố, mặt tiền x Quận_Quận Bắc Từ Liêm",0.0016784555
-Diện tích x Quận_Quận Hoàn Kiếm,0.001678201
-Giấy tờ pháp lý_Không rõ x Quận_Quận Hoàng Mai,0.0015356415
-"Số phòng ngủ x Loại hình nhà ở_Nhà mặt phố, mặt tiền",0.0015157977
-Giấy tờ pháp lý_Đã có sổ x Quận_Quận Đống Đa,0.001502708
-Giấy tờ pháp lý_Đã có sổ,0.0014821964
-Quận_Quận Ba Đình,0.0014606478
-Dien_tich_moi_phong,0.0013826344
-Giấy tờ pháp lý_Không rõ x Quận_Quận Nam Từ Liêm,0.0013605113
-Giấy tờ pháp lý_Đã có sổ x Quận_Quận Hai Bà Trưng,0.0013132154
-Quận_Quận Đống Đa,0.0012948245
-"Loại hình nhà ở_Nhà mặt phố, mặt tiền x Quận_Quận Hoàn Kiếm",0.0012884046
-Giấy tờ pháp lý_Đang chờ sổ x Quận_Quận Bắc Từ Liêm,0.0012426076
-Nhóm phòng ngủ_3,0.0012394667
-"Loại hình nhà ở_Nhà mặt phố, mặt tiền x Quận_Quận Nam Từ Liêm",0.0011913802
-Giấy tờ pháp lý_Đã có sổ x Quận_Quận Nam Từ Liêm,0.0011677156
-Loại hình nhà ở_Nhà phố liền kề x Quận_Quận Hà Đông,0.0011517362
-"Số phòng ngủ x Loại hình nhà ở_Nhà ngõ, hẻm",0.0011440829
-Nhóm diện tích_50-70,0.0011070594
-Nhóm diện tích_30-40,0.0010827893
-"Loại hình nhà ở_Nhà mặt phố, mặt tiền x Quận_Quận Thanh Xuân",0.0010284138
-Giấy tờ pháp lý_Không rõ x Quận_Quận Hoàn Kiếm,0.0008789965
-Nhóm diện tích_40-50,0.0008783948
-Giấy tờ pháp lý_Không rõ x Quận_Quận Ba Đình,0.00085450633
-Quận_Huyện Đông Anh,0.00081370986
-Loại hình nhà ở_Nhà phố liền kề x Quận_Quận Tây Hồ,0.0005614197
-Loại hình nhà ở_Nhà phố liền kề x Quận_Quận Nam Từ Liêm,0.000520991
-Loại hình nhà ở_Nhà phố liền kề x Quận_Quận Bắc Từ Liêm,0.0005157683
-Giấy tờ pháp lý_Đang chờ sổ x Quận_Quận Hà Đông,0.0004934683
-Giấy tờ pháp lý_Đang chờ sổ x Quận_Quận Đống Đa,0.00039932132
-"Loại hình nhà ở_Nhà mặt phố, mặt tiền x Quận_Quận Cầu Giấy",0.00030210157
-"Loại hình nhà ở_Nhà ngõ, hẻm x Quận_Quận Đống Đa",0.00012193638
-"Loại hình nhà ở_Nhà mặt phố, mặt tiền x Quận_Quận Long Biên",0.0
-"Loại hình nhà ở_Nhà mặt phố, mặt tiền x Quận_Huyện Phúc Thọ",0.0
-"Loại hình nhà ở_Nhà mặt phố, mặt tiền x Quận_Huyện Sóc Sơn",0.0
-"Loại hình nhà ở_Nhà mặt phố, mặt tiền x Quận_Huyện Thanh Oai",0.0
-"Loại hình nhà ở_Nhà mặt phố, mặt tiền x Quận_Huyện Thường Tín",0.0
-"Loại hình nhà ở_Nhà mặt phố, mặt tiền x Quận_Huyện Thạch Thất",0.0
-"Loại hình nhà ở_Nhà mặt phố, mặt tiền x Quận_Huyện Đan Phượng",0.0
-"Loại hình nhà ở_Nhà mặt phố, mặt tiền x Quận_Huyện Đông Anh",0.0
-log_dien_tich x Quận_Quận Thanh Xuân,0.0
-log_dien_tich x Quận_Quận Tây Hồ,0.0
-log_dien_tich x Quận_Quận Đống Đa,0.0
-Diện tích x Quận_Thị xã Sơn Tây,0.0
-log_dien_tich x Quận_Thị xã Sơn Tây,0.0
-"Loại hình nhà ở_Nhà mặt phố, mặt tiền x Quận_Huyện Gia Lâm",0.0
-"Loại hình nhà ở_Nhà mặt phố, mặt tiền x Quận_Huyện Hoài Đức",0.0
-"Loại hình nhà ở_Nhà mặt phố, mặt tiền x Quận_Huyện Mê Linh",0.0
-log_dien_tich x Quận_Quận Hà Đông,0.0
-log_dien_tich x Quận_Quận Nam Từ Liêm,0.0
-log_dien_tich x Quận_Quận Long Biên,0.0
-log_dien_tich x Quận_Huyện Thường Tín,0.0
-Diện tích x Quận_Huyện Thường Tín,0.0
-log_dien_tich x Quận_Huyện Thanh Trì,0.0
-log_dien_tich x Quận_Huyện Thanh Oai,0.0
-log_dien_tich x Quận_Huyện Đan Phượng,0.0
-log_dien_tich x Quận_Quận Bắc Từ Liêm,0.0
-log_dien_tich x Quận_Quận Ba Đình,0.0
-Diện tích x Quận_Huyện Đông Anh,0.0
-log_dien_tich x Quận_Huyện Đông Anh,0.0
-log_dien_tich x Quận_Quận Hai Bà Trưng,0.0
-log_dien_tich x Quận_Quận Cầu Giấy,0.0
-log_dien_tich x Quận_Quận Hoàn Kiếm,0.0
-log_dien_tich x Quận_Quận Hoàng Mai,0.0
-Diện tích x Quận_Huyện Mê Linh,0.0
-Diện tích x Quận_Huyện Sóc Sơn,0.0
-log_dien_tich x Quận_Huyện Phúc Thọ,0.0
-Diện tích x Quận_Huyện Phúc Thọ,0.0
-log_dien_tich x Quận_Huyện Hoài Đức,0.0
-log_dien_tich x Quận_Huyện Mê Linh,0.0
-log_dien_tich x Quận_Huyện Sóc Sơn,0.0
-Diện tích x Quận_Huyện Đan Phượng,0.0
-log_dien_tich x Quận_Huyện Thạch Thất,0.0
-Diện tích x Quận_Huyện Thạch Thất,0.0
-Quận_Huyện Mê Linh,0.0
-Nhóm diện tích_<30,0.0
-Nhóm diện tích_>70,0.0
-Nhóm phòng ngủ_1,0.0
-Nhóm phòng ngủ_4+,0.0
-log_dien_tich x Quận_Huyện Gia Lâm,0.0
-Quận_Huyện Thanh Trì,0.0
-Quận_Huyện Thanh Oai,0.0
-Quận_Huyện Hoài Đức,0.0
-"Loại hình nhà ở_Nhà ngõ, hẻm x Quận_Thị xã Sơn Tây",0.0
-Loại hình nhà ở_Nhà phố liền kề x Quận_Huyện Mê Linh,0.0
-Loại hình nhà ở_Nhà phố liền kề x Quận_Huyện Hoài Đức,0.0
-Loại hình nhà ở_Nhà phố liền kề x Quận_Huyện Gia Lâm,0.0
-"Loại hình nhà ở_Nhà ngõ, hẻm x Quận_Huyện Mê Linh",0.0
-"Loại hình nhà ở_Nhà ngõ, hẻm x Quận_Huyện Đan Phượng",0.0
-"Loại hình nhà ở_Nhà ngõ, hẻm x Quận_Huyện Thạch Thất",0.0
-"Loại hình nhà ở_Nhà ngõ, hẻm x Quận_Huyện Thường Tín",0.0
-"Loại hình nhà ở_Nhà ngõ, hẻm x Quận_Huyện Thanh Oai",0.0
-"Loại hình nhà ở_Nhà ngõ, hẻm x Quận_Huyện Phúc Thọ",0.0
-"Loại hình nhà ở_Nhà ngõ, hẻm x Quận_Huyện Sóc Sơn",0.0
-"Loại hình nhà ở_Nhà ngõ, hẻm x Quận_Huyện Gia Lâm",0.0
-"Loại hình nhà ở_Nhà mặt phố, mặt tiền x Quận_Quận Tây Hồ",0.0
-Giấy tờ pháp lý_Không rõ x Quận_Huyện Đông Anh,0.0
-Giấy tờ pháp lý_Không rõ x Quận_Huyện Đan Phượng,0.0
-Giấy tờ pháp lý_Không rõ x Quận_Huyện Thạch Thất,0.0
-Giấy tờ pháp lý_Không rõ x Quận_Huyện Thường Tín,0.0
-Giấy tờ pháp lý_Không rõ x Quận_Huyện Thanh Oai,0.0
-Giấy tờ pháp lý_Không rõ x Quận_Huyện Sóc Sơn,0.0
-Giấy tờ pháp lý_Không rõ x Quận_Huyện Phúc Thọ,0.0
-Giấy tờ pháp lý_Không rõ x Quận_Huyện Mê Linh,0.0
-Loại hình nhà ở_Nhà phố liền kề x Quận_Quận Thanh Xuân,0.0
-Giấy tờ pháp lý_Không rõ x Quận_Huyện Hoài Đức,0.0
-Loại hình nhà ở_Nhà phố liền kề x Quận_Thị xã Sơn Tây,0.0
-Loại hình nhà ở_Nhà phố liền kề x Quận_Quận Đống Đa,0.0
-Loại hình nhà ở_Nhà phố liền kề x Quận_Quận Cầu Giấy,0.0
-Loại hình nhà ở_Nhà phố liền kề x Quận_Quận Ba Đình,0.0
-Loại hình nhà ở_Nhà phố liền kề x Quận_Quận Hoàn Kiếm,0.0
-Loại hình nhà ở_Nhà phố liền kề x Quận_Quận Long Biên,0.0
-Loại hình nhà ở_Nhà phố liền kề x Quận_Huyện Thanh Trì,0.0
-Loại hình nhà ở_Nhà phố liền kề x Quận_Huyện Thanh Oai,0.0
-Loại hình nhà ở_Nhà phố liền kề x Quận_Huyện Sóc Sơn,0.0
-Loại hình nhà ở_Nhà phố liền kề x Quận_Huyện Phúc Thọ,0.0
-Loại hình nhà ở_Nhà phố liền kề x Quận_Huyện Thường Tín,0.0
-Loại hình nhà ở_Nhà phố liền kề x Quận_Huyện Thạch Thất,0.0
-Loại hình nhà ở_Nhà phố liền kề x Quận_Huyện Đan Phượng,0.0
-Loại hình nhà ở_Nhà phố liền kề x Quận_Huyện Đông Anh,0.0
-"Loại hình nhà ở_Nhà mặt phố, mặt tiền x Quận_Thị xã Sơn Tây",0.0
-"Loại hình nhà ở_Nhà ngõ, hẻm x Quận_Quận Cầu Giấy",0.0
-"Loại hình nhà ở_Nhà ngõ, hẻm x Quận_Quận Hoàn Kiếm",0.0
-"Loại hình nhà ở_Nhà ngõ, hẻm x Quận_Quận Tây Hồ",0.0
-Giấy tờ pháp lý_Không rõ x Quận_Thị xã Sơn Tây,0.0
-Giấy tờ pháp lý_Không rõ x Quận_Quận Hà Đông,0.0
-Giấy tờ pháp lý_Không rõ x Quận_Quận Bắc Từ Liêm,0.0
-Giấy tờ pháp lý_Không rõ x Quận_Quận Cầu Giấy,0.0
-Giấy tờ pháp lý_Đang chờ sổ x Quận_Quận Long Biên,0.0
-Giấy tờ pháp lý_Đang chờ sổ x Quận_Quận Hoàn Kiếm,0.0
-Giấy tờ pháp lý_Đang chờ sổ x Quận_Quận Cầu Giấy,0.0
-Giấy tờ pháp lý_Đang chờ sổ x Quận_Quận Hai Bà Trưng,0.0
-Giấy tờ pháp lý_Đang chờ sổ x Quận_Quận Ba Đình,0.0
-Giấy tờ pháp lý_Đang chờ sổ x Quận_Huyện Thạch Thất,0.0
-Giấy tờ pháp lý_Đang chờ sổ x Quận_Huyện Đan Phượng,0.0
-Giấy tờ pháp lý_Đang chờ sổ x Quận_Huyện Đông Anh,0.0
-Giấy tờ pháp lý_Đang chờ sổ x Quận_Huyện Thanh Trì,0.0
-Giấy tờ pháp lý_Đang chờ sổ x Quận_Huyện Thanh Oai,0.0
-Giấy tờ pháp lý_Đang chờ sổ x Quận_Huyện Sóc Sơn,0.0
-Giấy tờ pháp lý_Đang chờ sổ x Quận_Huyện Thường Tín,0.0
-Giấy tờ pháp lý_Đang chờ sổ x Quận_Huyện Phúc Thọ,0.0
-Giấy tờ pháp lý_Đang chờ sổ x Quận_Huyện Gia Lâm,0.0
-Giấy tờ pháp lý_Đang chờ sổ x Quận_Huyện Hoài Đức,0.0
-Giấy tờ pháp lý_Đang chờ sổ x Quận_Huyện Mê Linh,0.0
-Giấy tờ pháp lý_Đã có sổ x Quận_Huyện Đông Anh,0.0
-Giấy tờ pháp lý_Đã có sổ x Quận_Huyện Đan Phượng,0.0
-Giấy tờ pháp lý_Đã có sổ x Quận_Huyện Thạch Thất,0.0
-Giấy tờ pháp lý_Đã có sổ x Quận_Huyện Thường Tín,0.0
-Giấy tờ pháp lý_Đã có sổ x Quận_Huyện Thanh Oai,0.0
-Giấy tờ pháp lý_Đã có sổ x Quận_Huyện Sóc Sơn,0.0
-Giấy tờ pháp lý_Đã có sổ x Quận_Huyện Phúc Thọ,0.0
-Giấy tờ pháp lý_Đã có sổ x Quận_Huyện Mê Linh,0.0
-Giấy tờ pháp lý_Đang chờ sổ x Quận_Quận Tây Hồ,0.0
-Giấy tờ pháp lý_Đã có sổ x Quận_Huyện Hoài Đức,0.0
-Giấy tờ pháp lý_Đã có sổ x Quận_Huyện Gia Lâm,0.0
-Giấy tờ pháp lý_Đang chờ sổ x Quận_Thị xã Sơn Tây,0.0
-Giấy tờ pháp lý_Đang chờ sổ x Quận_Quận Nam Từ Liêm,0.0
-Giấy tờ pháp lý_Đã có sổ x Quận_Quận Hà Đông,0.0
-Giấy tờ pháp lý_Đã có sổ x Quận_Quận Thanh Xuân,0.0
-Giấy tờ pháp lý_Đã có sổ x Quận_Thị xã Sơn Tây,0.0
+Quận_Huyện Gia Lâm,688
+Số phòng ngủ,632
+Diện tích,167
+"Số phòng ngủ x Loại hình nhà ở_Nhà ngõ, hẻm",81
+Diện tích x Quận_Quận Thanh Xuân,69
+Dien_tich_moi_phong,65
+Diện tích x Quận_Quận Hà Đông,58
+Giấy tờ pháp lý_Đang chờ sổ,57
+Diện tích x Quận_Quận Đống Đa,54
+Diện tích x Quận_Quận Hoàng Mai,50
+Diện tích x Quận_Quận Long Biên,48
+Diện tích x Quận_Quận Hai Bà Trưng,46
+Diện tích x Quận_Quận Ba Đình,43
+"Loại hình nhà ở_Nhà ngõ, hẻm x Quận_Quận Hà Đông",43
+Quận_Huyện Đan Phượng,41
+"Số phòng ngủ x Loại hình nhà ở_Nhà mặt phố, mặt tiền",41
+Diện tích x Quận_Quận Cầu Giấy,37
+sqrt_dien_tich,37
+Nhóm phòng ngủ_3,33
+Diện tích x Quận_Quận Nam Từ Liêm,33
+Diện tích x Quận_Quận Bắc Từ Liêm,30
+Quận_Huyện Sóc Sơn,29
+"Loại hình nhà ở_Nhà ngõ, hẻm x Quận_Quận Hoàng Mai",27
+Quận_Quận Hoàng Mai,25
+Diện tích x Quận_Quận Tây Hồ,25
+Nhóm diện tích_40-50,25
+Diện tích x Quận_Huyện Thanh Trì,23
+Quận_Quận Nam Từ Liêm,23
+Quận_Quận Cầu Giấy,21
+log_dien_tich,21
+Diện tích x Quận_Quận Hoàn Kiếm,20
+Nhóm phòng ngủ_2,20
+Quận_Huyện Phúc Thọ,19
+Quận_Quận Tây Hồ,18
+Quận_Quận Hai Bà Trưng,16
+Giấy tờ pháp lý_Không rõ,16
+Diện tích x Quận_Huyện Hoài Đức,16
+Quận_Quận Thanh Xuân,15
+Quận_Huyện Thạch Thất,15
+Diện tích x Quận_Huyện Gia Lâm,14
+"Loại hình nhà ở_Nhà ngõ, hẻm",14
+"Loại hình nhà ở_Nhà ngõ, hẻm x Quận_Huyện Thanh Trì",13
+Giấy tờ pháp lý_Đã có sổ x Quận_Quận Đống Đa,12
+"Loại hình nhà ở_Nhà ngõ, hẻm x Quận_Quận Long Biên",12
+Giấy tờ pháp lý_Đã có sổ x Quận_Quận Tây Hồ,9
+Nhóm diện tích_30-40,9
+Diện tích x Quận_Huyện Thanh Oai,8
+Nhóm diện tích_50-70,8
+Giấy tờ pháp lý_Đã có sổ x Quận_Quận Long Biên,8
+Giấy tờ pháp lý_Đã có sổ x Quận_Quận Ba Đình,8
+"Loại hình nhà ở_Nhà mặt phố, mặt tiền x Quận_Quận Hai Bà Trưng",7
+Giấy tờ pháp lý_Không rõ x Quận_Quận Hai Bà Trưng,7
+Số phòng ngủ x Loại hình nhà ở_Nhà phố liền kề,7
+Quận_Quận Hoàn Kiếm,7
+"Loại hình nhà ở_Nhà ngõ, hẻm x Quận_Quận Bắc Từ Liêm",7
+"Loại hình nhà ở_Nhà mặt phố, mặt tiền",6
+Giấy tờ pháp lý_Đã có sổ x Quận_Quận Hoàn Kiếm,6
+"Loại hình nhà ở_Nhà mặt phố, mặt tiền x Quận_Quận Thanh Xuân",6
+"Loại hình nhà ở_Nhà mặt phố, mặt tiền x Quận_Huyện Thanh Trì",6
+"Loại hình nhà ở_Nhà ngõ, hẻm x Quận_Huyện Hoài Đức",5
+Giấy tờ pháp lý_Không rõ x Quận_Huyện Thanh Trì,5
+Giấy tờ pháp lý_Đã có sổ x Quận_Quận Hoàng Mai,5
+Giấy tờ pháp lý_Không rõ x Quận_Quận Thanh Xuân,5
+"Loại hình nhà ở_Nhà mặt phố, mặt tiền x Quận_Quận Hà Đông",5
+Giấy tờ pháp lý_Đang chờ sổ x Quận_Quận Thanh Xuân,4
+Giấy tờ pháp lý_Đang chờ sổ x Quận_Quận Hoàng Mai,4
+Giấy tờ pháp lý_Không rõ x Quận_Quận Tây Hồ,4
+"Loại hình nhà ở_Nhà ngõ, hẻm x Quận_Quận Ba Đình",4
+Giấy tờ pháp lý_Đã có sổ x Quận_Quận Bắc Từ Liêm,4
+Giấy tờ pháp lý_Đã có sổ,4
+"Loại hình nhà ở_Nhà ngõ, hẻm x Quận_Huyện Gia Lâm",4
+Quận_Quận Đống Đa,4
+"Loại hình nhà ở_Nhà mặt phố, mặt tiền x Quận_Quận Cầu Giấy",3
+Giấy tờ pháp lý_Không rõ x Quận_Huyện Gia Lâm,3
+Giấy tờ pháp lý_Đã có sổ x Quận_Quận Hà Đông,3
+"Loại hình nhà ở_Nhà ngõ, hẻm x Quận_Quận Thanh Xuân",3
+Loại hình nhà ở_Nhà phố liền kề x Quận_Quận Hoàng Mai,3
+Giấy tờ pháp lý_Đã có sổ x Quận_Huyện Thanh Oai,3
+Loại hình nhà ở_Nhà phố liền kề x Quận_Quận Hà Đông,3
+Giấy tờ pháp lý_Đã có sổ x Quận_Quận Cầu Giấy,3
+Quận_Thị xã Sơn Tây,2
+"Loại hình nhà ở_Nhà mặt phố, mặt tiền x Quận_Quận Hoàng Mai",2
+"Loại hình nhà ở_Nhà mặt phố, mặt tiền x Quận_Quận Ba Đình",2
+"Loại hình nhà ở_Nhà mặt phố, mặt tiền x Quận_Quận Bắc Từ Liêm",2
+Quận_Quận Hà Đông,2
+Nhóm phòng ngủ_4+,2
+Giấy tờ pháp lý_Đã có sổ x Quận_Huyện Thanh Trì,2
+Giấy tờ pháp lý_Không rõ x Quận_Quận Hoàng Mai,2
+"Loại hình nhà ở_Nhà mặt phố, mặt tiền x Quận_Quận Đống Đa",2
+Giấy tờ pháp lý_Đã có sổ x Quận_Huyện Hoài Đức,2
+Loại hình nhà ở_Nhà phố liền kề x Quận_Quận Đống Đa,2
+"Loại hình nhà ở_Nhà ngõ, hẻm x Quận_Quận Hai Bà Trưng",1
+Giấy tờ pháp lý_Không rõ x Quận_Quận Hà Đông,1
+Loại hình nhà ở_Nhà phố liền kề x Quận_Quận Long Biên,1
+"Loại hình nhà ở_Nhà mặt phố, mặt tiền x Quận_Quận Long Biên",1
+Giấy tờ pháp lý_Đã có sổ x Quận_Quận Thanh Xuân,1
+Giấy tờ pháp lý_Đã có sổ x Quận_Quận Nam Từ Liêm,1
+log_dien_tich x Quận_Huyện Gia Lâm,0
+Nhóm diện tích_>70,0
+Quận_Quận Long Biên,0
+Loại hình nhà ở_Nhà phố liền kề,0
+Nhóm phòng ngủ_1,0
+Nhóm diện tích_<30,0
+Quận_Huyện Hoài Đức,0
+Quận_Huyện Mê Linh,0
+Quận_Huyện Thanh Trì,0
+Quận_Huyện Thanh Oai,0
+Quận_Huyện Thường Tín,0
+Quận_Huyện Đông Anh,0
+Quận_Quận Ba Đình,0
+Quận_Quận Bắc Từ Liêm,0
+"Loại hình nhà ở_Nhà mặt phố, mặt tiền x Quận_Quận Hoàn Kiếm",0
+"Loại hình nhà ở_Nhà mặt phố, mặt tiền x Quận_Huyện Phúc Thọ",0
+"Loại hình nhà ở_Nhà mặt phố, mặt tiền x Quận_Huyện Sóc Sơn",0
+"Loại hình nhà ở_Nhà mặt phố, mặt tiền x Quận_Huyện Thanh Oai",0
+"Loại hình nhà ở_Nhà mặt phố, mặt tiền x Quận_Huyện Thường Tín",0
+"Loại hình nhà ở_Nhà mặt phố, mặt tiền x Quận_Huyện Thạch Thất",0
+"Loại hình nhà ở_Nhà mặt phố, mặt tiền x Quận_Huyện Đan Phượng",0
+"Loại hình nhà ở_Nhà mặt phố, mặt tiền x Quận_Huyện Đông Anh",0
+log_dien_tich x Quận_Quận Thanh Xuân,0
+log_dien_tich x Quận_Quận Tây Hồ,0
+log_dien_tich x Quận_Quận Đống Đa,0
+Diện tích x Quận_Thị xã Sơn Tây,0
+log_dien_tich x Quận_Thị xã Sơn Tây,0
+"Loại hình nhà ở_Nhà mặt phố, mặt tiền x Quận_Huyện Gia Lâm",0
+"Loại hình nhà ở_Nhà mặt phố, mặt tiền x Quận_Huyện Hoài Đức",0
+"Loại hình nhà ở_Nhà mặt phố, mặt tiền x Quận_Huyện Mê Linh",0
+log_dien_tich x Quận_Quận Hà Đông,0
+log_dien_tich x Quận_Quận Nam Từ Liêm,0
+log_dien_tich x Quận_Quận Long Biên,0
+log_dien_tich x Quận_Huyện Thường Tín,0
+Diện tích x Quận_Huyện Thường Tín,0
+log_dien_tich x Quận_Huyện Thanh Trì,0
+log_dien_tich x Quận_Huyện Thanh Oai,0
+log_dien_tich x Quận_Huyện Đan Phượng,0
+log_dien_tich x Quận_Quận Bắc Từ Liêm,0
+log_dien_tich x Quận_Quận Ba Đình,0
+Diện tích x Quận_Huyện Đông Anh,0
+log_dien_tich x Quận_Huyện Đông Anh,0
+log_dien_tich x Quận_Quận Hai Bà Trưng,0
+log_dien_tich x Quận_Quận Cầu Giấy,0
+log_dien_tich x Quận_Quận Hoàn Kiếm,0
+log_dien_tich x Quận_Quận Hoàng Mai,0
+Diện tích x Quận_Huyện Mê Linh,0
+Diện tích x Quận_Huyện Sóc Sơn,0
+log_dien_tich x Quận_Huyện Phúc Thọ,0
+Diện tích x Quận_Huyện Phúc Thọ,0
+log_dien_tich x Quận_Huyện Hoài Đức,0
+log_dien_tich x Quận_Huyện Mê Linh,0
+log_dien_tich x Quận_Huyện Sóc Sơn,0
+Diện tích x Quận_Huyện Đan Phượng,0
+log_dien_tich x Quận_Huyện Thạch Thất,0
+Diện tích x Quận_Huyện Thạch Thất,0
+Loại hình nhà ở_Nhà phố liền kề x Quận_Huyện Gia Lâm,0
+"Loại hình nhà ở_Nhà ngõ, hẻm x Quận_Thị xã Sơn Tây",0
+"Loại hình nhà ở_Nhà ngõ, hẻm x Quận_Quận Đống Đa",0
+"Loại hình nhà ở_Nhà ngõ, hẻm x Quận_Quận Tây Hồ",0
+Loại hình nhà ở_Nhà phố liền kề x Quận_Huyện Thường Tín,0
+Loại hình nhà ở_Nhà phố liền kề x Quận_Huyện Phúc Thọ,0
+Loại hình nhà ở_Nhà phố liền kề x Quận_Huyện Mê Linh,0
+Loại hình nhà ở_Nhà phố liền kề x Quận_Huyện Hoài Đức,0
+"Loại hình nhà ở_Nhà ngõ, hẻm x Quận_Huyện Đông Anh",0
+"Loại hình nhà ở_Nhà ngõ, hẻm x Quận_Huyện Đan Phượng",0
+"Loại hình nhà ở_Nhà ngõ, hẻm x Quận_Huyện Thanh Oai",0
+"Loại hình nhà ở_Nhà ngõ, hẻm x Quận_Huyện Sóc Sơn",0
+"Loại hình nhà ở_Nhà ngõ, hẻm x Quận_Huyện Phúc Thọ",0
+"Loại hình nhà ở_Nhà ngõ, hẻm x Quận_Quận Cầu Giấy",0
+"Loại hình nhà ở_Nhà ngõ, hẻm x Quận_Quận Hoàn Kiếm",0
+"Loại hình nhà ở_Nhà ngõ, hẻm x Quận_Quận Nam Từ Liêm",0
+"Loại hình nhà ở_Nhà ngõ, hẻm x Quận_Huyện Thạch Thất",0
+"Loại hình nhà ở_Nhà ngõ, hẻm x Quận_Huyện Thường Tín",0
+"Loại hình nhà ở_Nhà ngõ, hẻm x Quận_Huyện Mê Linh",0
+"Loại hình nhà ở_Nhà mặt phố, mặt tiền x Quận_Quận Tây Hồ",0
+"Loại hình nhà ở_Nhà mặt phố, mặt tiền x Quận_Thị xã Sơn Tây",0
+"Loại hình nhà ở_Nhà mặt phố, mặt tiền x Quận_Quận Nam Từ Liêm",0
+Giấy tờ pháp lý_Không rõ x Quận_Huyện Đông Anh,0
+Giấy tờ pháp lý_Không rõ x Quận_Huyện Đan Phượng,0
+Giấy tờ pháp lý_Không rõ x Quận_Huyện Thạch Thất,0
+Giấy tờ pháp lý_Không rõ x Quận_Huyện Thường Tín,0
+Giấy tờ pháp lý_Không rõ x Quận_Huyện Thanh Oai,0
+Giấy tờ pháp lý_Không rõ x Quận_Huyện Sóc Sơn,0
+Giấy tờ pháp lý_Không rõ x Quận_Huyện Phúc Thọ,0
+Giấy tờ pháp lý_Không rõ x Quận_Huyện Mê Linh,0
+Loại hình nhà ở_Nhà phố liền kề x Quận_Quận Nam Từ Liêm,0
+Giấy tờ pháp lý_Không rõ x Quận_Huyện Hoài Đức,0
+Loại hình nhà ở_Nhà phố liền kề x Quận_Thị xã Sơn Tây,0
+Loại hình nhà ở_Nhà phố liền kề x Quận_Quận Tây Hồ,0
+Loại hình nhà ở_Nhà phố liền kề x Quận_Quận Thanh Xuân,0
+Loại hình nhà ở_Nhà phố liền kề x Quận_Quận Cầu Giấy,0
+Loại hình nhà ở_Nhà phố liền kề x Quận_Quận Bắc Từ Liêm,0
+Loại hình nhà ở_Nhà phố liền kề x Quận_Quận Hoàn Kiếm,0
+Loại hình nhà ở_Nhà phố liền kề x Quận_Huyện Thanh Trì,0
+Loại hình nhà ở_Nhà phố liền kề x Quận_Huyện Thanh Oai,0
+Loại hình nhà ở_Nhà phố liền kề x Quận_Huyện Sóc Sơn,0
+Loại hình nhà ở_Nhà phố liền kề x Quận_Quận Hai Bà Trưng,0
+Loại hình nhà ở_Nhà phố liền kề x Quận_Quận Ba Đình,0
+Loại hình nhà ở_Nhà phố liền kề x Quận_Huyện Thạch Thất,0
+Loại hình nhà ở_Nhà phố liền kề x Quận_Huyện Đan Phượng,0
+Loại hình nhà ở_Nhà phố liền kề x Quận_Huyện Đông Anh,0
+Giấy tờ pháp lý_Không rõ x Quận_Quận Long Biên,0
+Giấy tờ pháp lý_Không rõ x Quận_Quận Hoàn Kiếm,0
+Giấy tờ pháp lý_Không rõ x Quận_Quận Nam Từ Liêm,0
+Giấy tờ pháp lý_Không rõ x Quận_Quận Đống Đa,0
+Giấy tờ pháp lý_Không rõ x Quận_Thị xã Sơn Tây,0
+Giấy tờ pháp lý_Đang chờ sổ x Quận_Huyện Gia Lâm,0
+Giấy tờ pháp lý_Không rõ x Quận_Quận Cầu Giấy,0
+Giấy tờ pháp lý_Không rõ x Quận_Quận Bắc Từ Liêm,0
+Giấy tờ pháp lý_Đang chờ sổ x Quận_Quận Long Biên,0
+Giấy tờ pháp lý_Đang chờ sổ x Quận_Quận Hà Đông,0
+Giấy tờ pháp lý_Đang chờ sổ x Quận_Quận Hoàn Kiếm,0
+Giấy tờ pháp lý_Đang chờ sổ x Quận_Quận Hai Bà Trưng,0
+Giấy tờ pháp lý_Đang chờ sổ x Quận_Quận Bắc Từ Liêm,0
+Giấy tờ pháp lý_Đang chờ sổ x Quận_Quận Cầu Giấy,0
+Giấy tờ pháp lý_Đang chờ sổ x Quận_Quận Ba Đình,0
+Giấy tờ pháp lý_Đang chờ sổ x Quận_Huyện Đông Anh,0
+Giấy tờ pháp lý_Đang chờ sổ x Quận_Huyện Thanh Trì,0
+Giấy tờ pháp lý_Đang chờ sổ x Quận_Huyện Đan Phượng,0
+Giấy tờ pháp lý_Đang chờ sổ x Quận_Huyện Thạch Thất,0
+Giấy tờ pháp lý_Đang chờ sổ x Quận_Huyện Thường Tín,0
+Giấy tờ pháp lý_Đang chờ sổ x Quận_Huyện Sóc Sơn,0
+Giấy tờ pháp lý_Đang chờ sổ x Quận_Huyện Thanh Oai,0
+Giấy tờ pháp lý_Đang chờ sổ x Quận_Huyện Phúc Thọ,0
+Giấy tờ pháp lý_Đang chờ sổ x Quận_Huyện Mê Linh,0
+Giấy tờ pháp lý_Không rõ x Quận_Quận Ba Đình,0
+Giấy tờ pháp lý_Đang chờ sổ x Quận_Huyện Hoài Đức,0
+Giấy tờ pháp lý_Đã có sổ x Quận_Huyện Thạch Thất,0
+Giấy tờ pháp lý_Đã có sổ x Quận_Huyện Thường Tín,0
+Giấy tờ pháp lý_Đã có sổ x Quận_Huyện Đông Anh,0
+Giấy tờ pháp lý_Đã có sổ x Quận_Huyện Đan Phượng,0
+Giấy tờ pháp lý_Đã có sổ x Quận_Huyện Gia Lâm,0
+Giấy tờ pháp lý_Đã có sổ x Quận_Huyện Mê Linh,0
+Giấy tờ pháp lý_Đang chờ sổ x Quận_Quận Nam Từ Liêm,0
+Giấy tờ pháp lý_Đang chờ sổ x Quận_Quận Tây Hồ,0
+Giấy tờ pháp lý_Đang chờ sổ x Quận_Thị xã Sơn Tây,0
+Giấy tờ pháp lý_Đang chờ sổ x Quận_Quận Đống Đa,0
+Giấy tờ pháp lý_Đã có sổ x Quận_Huyện Phúc Thọ,0
+Giấy tờ pháp lý_Đã có sổ x Quận_Huyện Sóc Sơn,0
+Giấy tờ pháp lý_Đã có sổ x Quận_Quận Hai Bà Trưng,0
+Giấy tờ pháp lý_Đã có sổ x Quận_Thị xã Sơn Tây,0

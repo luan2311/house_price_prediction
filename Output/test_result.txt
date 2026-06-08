@@ -1,19 +1,19 @@
 === PHÂN TÍCH ĐÁNH GIÁ MÔ HÌNH DỰ BÁO GIÁ NHÀ HÀ NỘI ===
 
-Mô hình được tối ưu và chọn làm chính thức (MAE): Base (Best R2/RMSE) (XGBoost)
+Mô hình được tối ưu và chọn làm chính thức (MAE): Base (Best MAE/MAPE) (LightGBM)
 Chế độ xử lý target: log
 
 CHỈ SỐ TRÊN TEST SET:
- - R2 Score: 0.53762
- - MAE: 0.69277 tỷ đồng
- - RMSE: 0.90369 tỷ đồng
- - MAPE: 20.4737%
- - MedAE: 0.53449 tỷ đồng
- - Mean Bias: 0.09009 tỷ đồng
- - Median Residual: -0.00453 tỷ đồng
+ - R2 Score: 0.53595
+ - MAE: 0.69419 tỷ đồng
+ - RMSE: 0.90532 tỷ đồng
+ - MAPE: 20.5599%
+ - MedAE: 0.53904 tỷ đồng
+ - Mean Bias: 0.08857 tỷ đồng
+ - Median Residual: -0.00434 tỷ đồng
 
 === PHÂN TÍCH THEO PHÂN KHÚC GIÁ ===
                   Phân khúc  Số mẫu      MAE  MAPE (%)     RMSE  Median residual  Mean residual
-           Thấp (< 2.90 tỷ)    2133 0.573135 27.684031 0.752139        -0.377994      -0.444354
-Trung bình (2.90 - 4.00 tỷ)    2183 0.534124 15.674985 0.678674        -0.080359      -0.107853
-            Cao (> 4.00 tỷ)    2126 0.975696 18.167064 1.197507         0.813820       0.829536
+           Thấp (< 2.90 tỷ)    2133 0.576439 27.885272 0.758072        -0.384255      -0.443622
+Trung bình (2.90 - 4.00 tỷ)    2183 0.536484 15.742222 0.682418        -0.073242      -0.109745
+            Cao (> 4.00 tỷ)    2126 0.974259 18.157140 1.195308         0.804824       0.826156
