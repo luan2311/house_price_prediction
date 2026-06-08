@@ -1,0 +1,16 @@
+{
+    "best_r2_rmse_pipeline": "Stacking Regressor",
+    "best_r2_rmse_metrics": {
+        "R2": 0.5433940028780111,
+        "MAE": 0.6957001457912336,
+        "RMSE": 0.8980292118297815,
+        "MAPE": 21.104784841122683
+    },
+    "best_mae_mape_pipeline": "Base (Best R2/RMSE)",
+    "best_mae_mape_metrics": {
+        "R2": 0.5366514926431762,
+        "MAE": 0.6936008718520709,
+        "RMSE": 0.9046353250998274,
+        "MAPE": 20.528013588843947
+    }
+}

@@ -3,6 +3,10 @@ import sys
 import pickle
 import numpy as np
 import pandas as pd
+import warnings
+
+# Tắt các cảnh báo của thư viện trong quá trình dự báo
+warnings.filterwarnings('ignore')
 
 # Hỗ trợ hiển thị tiếng Việt trong console Windows
 sys.stdout.reconfigure(encoding='utf-8')
@@ -18,10 +22,7 @@ if not os.path.exists(MODEL_PATH):
 with open(MODEL_PATH, 'rb') as f:
     saved_data = pickle.load(f)
 
-pipeline = saved_data['pipeline']
 features = saved_data['features']
-model_name = saved_data['model_name']
-target_mode = saved_data.get('target_mode', 'original')
 
 # Phân tích các category từ danh sách feature để đưa vào Dropdown
 districts = []
@@ -43,77 +44,167 @@ districts = sorted(list(set(districts)))
 house_types = sorted(list(set(house_types)))
 legals = sorted(list(set(legals)))
 
-def predict_house_price(area, bedrooms, district, house_type, legal):
+def predict_house_price(area, bedrooms, district, house_type, legal, use_r2_mode=False):
     """
     Tái tạo chính xác các bước Feature Engineering trên 1 dòng dữ liệu nhập vào
     và dự báo giá sử dụng Pipeline đã được huấn luyện.
     """
-    # Khởi tạo từ điển chứa toàn bộ 207 features với giá trị 0
-    input_dict = {feat: 0 for feat in features}
+    # Lựa chọn mô hình theo chế độ
+    model_pkg = saved_data['best_r2_rmse'] if use_r2_mode else saved_data['best_mae_mape']
+    
+    # Khởi tạo từ điển chứa toàn bộ features với giá trị 0
+    input_dict = {feat: 0.0 for feat in features}
     
     # 1. Gán các đặc trưng liên tục gốc
-    input_dict['Diện tích'] = float(area)
-    input_dict['Số phòng ngủ'] = float(bedrooms)
+    area_val = float(area)
+    bedrooms_val = float(bedrooms)
+    input_dict['Diện tích'] = area_val
+    input_dict['Số phòng ngủ'] = bedrooms_val
     
     # 2. Dien_tich_moi_phong
-    beds_safe = float(bedrooms) if float(bedrooms) > 0 else 1.0
-    input_dict['Dien_tich_moi_phong'] = float(area) / beds_safe
+    beds_safe = bedrooms_val if bedrooms_val > 0 else 1.0
+    input_dict['Dien_tich_moi_phong'] = area_val / beds_safe
     
-    # 3. Binned Diện tích
-    if float(area) < 35:
-        input_dict['Nhóm diện tích_nhỏ'] = 1
-    elif float(area) <= 50:
-        input_dict['Nhóm diện tích_trung bình'] = 1
-    else:
-        input_dict['Nhóm diện tích_lớn'] = 1
-        
-    # 4. Binned Số phòng ngủ
-    if float(bedrooms) <= 2:
-        input_dict['Nhóm phòng ngủ_nhỏ'] = 1
-    elif float(bedrooms) <= 4:
-        input_dict['Nhóm phòng ngủ_trung bình'] = 1
-    else:
-        input_dict['Nhóm phòng ngủ_lớn'] = 1
-        
-    # 5. Thiết lập biến One-Hot
+    # 3. log_dien_tich & sqrt_dien_tich
+    log_area = np.log1p(area_val)
+    input_dict['log_dien_tich'] = log_area
+    input_dict['sqrt_dien_tich'] = np.sqrt(area_val)
+    
+    # 4. Nhóm diện tích nâng cao
+    input_dict['Nhóm diện tích_<30'] = 1.0 if area_val < 30 else 0.0
+    input_dict['Nhóm diện tích_30-40'] = 1.0 if 30 <= area_val < 40 else 0.0
+    input_dict['Nhóm diện tích_40-50'] = 1.0 if 40 <= area_val < 50 else 0.0
+    input_dict['Nhóm diện tích_50-70'] = 1.0 if 50 <= area_val < 70 else 0.0
+    input_dict['Nhóm diện tích_>70'] = 1.0 if area_val >= 70 else 0.0
+    
+    # 5. Nhóm số phòng ngủ nâng cao
+    input_dict['Nhóm phòng ngủ_1'] = 1.0 if bedrooms_val == 1 else 0.0
+    input_dict['Nhóm phòng ngủ_2'] = 1.0 if bedrooms_val == 2 else 0.0
+    input_dict['Nhóm phòng ngủ_3'] = 1.0 if bedrooms_val == 3 else 0.0
+    input_dict['Nhóm phòng ngủ_4+'] = 1.0 if bedrooms_val >= 4 else 0.0
+    
+    # 6. Thiết lập biến One-Hot
     dist_col = f"Quận_{district}"
     type_col = f"Loại hình nhà ở_{house_type}"
     legal_col = f"Giấy tờ pháp lý_{legal}"
     
     if dist_col in input_dict:
-        input_dict[dist_col] = 1
+        input_dict[dist_col] = 1.0
     if type_col in input_dict:
-        input_dict[type_col] = 1
+        input_dict[type_col] = 1.0
     if legal_col in input_dict:
-        input_dict[legal_col] = 1
+        input_dict[legal_col] = 1.0
         
-    # 6. Thiết lập các Interaction Features
-    # Tương tác Diện tích x Quận/Huyện
-    int_dist_col = f"Diện tích x Quận_{district}"
+    # 7. Thiết lập các Interaction Features
+    int_dist_col = f"Diện tích x {dist_col}"
     if int_dist_col in input_dict:
-        input_dict[int_dist_col] = float(area)
+        input_dict[int_dist_col] = area_val
         
-    # Tương tác Loại hình x Quận/Huyện
-    int_type_col = f"Loại hình nhà ở_{house_type} x Quận_{district}"
-    if int_type_col in input_dict:
-        input_dict[int_type_col] = 1
+    int_log_dist_col = f"log_dien_tich x {dist_col}"
+    if int_log_dist_col in input_dict:
+        input_dict[int_log_dist_col] = log_area
         
-    # Tương tác Pháp lý x Quận/Huyện
-    int_legal_col = f"Giấy tờ pháp lý_{legal} x Quận_{district}"
-    if int_legal_col in input_dict:
-        input_dict[int_legal_col] = 1
+    int_type_dist_col = f"{type_col} x {dist_col}"
+    if int_type_dist_col in input_dict:
+        input_dict[int_type_dist_col] = 1.0
+        
+    int_legal_dist_col = f"{legal_col} x {dist_col}"
+    if int_legal_dist_col in input_dict:
+        input_dict[int_legal_dist_col] = 1.0
+        
+    int_beds_type_col = f"Số phòng ngủ x {type_col}"
+    if int_beds_type_col in input_dict:
+        input_dict[int_beds_type_col] = bedrooms_val
         
     # Chuyển đổi thành DataFrame với đúng thứ tự cột khi train
     input_df = pd.DataFrame([input_dict])[features]
     
-    # Dự đoán
-    pred_raw = pipeline.predict(input_df)[0]
+    # Thực hiện dự báo dựa trên loại pipeline được lưu
+    model_type = model_pkg['type']
+    target_mode = model_pkg.get('target_mode', 'original')
     
-    # Biến đổi ngược nếu mô hình chạy log target
-    if target_mode == 'log':
-        pred_price = np.expm1(pred_raw)
+    if model_type == 'base':
+        pipe = model_pkg['pipeline']
+        pred_raw = pipe.predict(input_df)[0]
+        if target_mode == 'log':
+            pred_price = np.expm1(pred_raw)
+        else:
+            pred_price = pred_raw
+            
+    elif model_type == 'unit_price':
+        pipe = model_pkg['pipeline']
+        pred_unit_raw = pipe.predict(input_df)[0]
+        if target_mode == 'log':
+            pred_unit = np.expm1(pred_unit_raw)
+        else:
+            pred_unit = pred_unit_raw
+        pred_price = pred_unit * area_val
+        
+    elif model_type == 'residual_corrected':
+        pipe_base = model_pkg['pipeline']
+        resid_model = model_pkg['resid_model']
+        bin_edges = model_pkg['bin_edges']
+        
+        pred_base_raw = pipe_base.predict(input_df)[0]
+        if target_mode == 'log':
+            pred_base = np.expm1(pred_base_raw)
+        else:
+            pred_base = pred_base_raw
+            
+        X_res = input_df.copy()
+        X_res['pred_base'] = pred_base
+        X_res['pred_base_binned'] = pd.cut(pd.Series([pred_base]), bins=bin_edges, labels=False, include_lowest=True).iloc[0]
+        
+        res_features = list(features) + ['pred_base', 'pred_base_binned']
+        X_res = X_res[res_features]
+        
+        pred_resid = resid_model.predict(X_res)[0]
+        pred_price = pred_base + pred_resid
+        
+    elif model_type == 'segmented':
+        segmented_pipes = model_pkg['segmented_pipes']
+        q33 = model_pkg['q33']
+        q66 = model_pkg['q66']
+        pipe_base = model_pkg['pipe_base']
+        
+        pred_base_raw = pipe_base.predict(input_df)[0]
+        if target_mode == 'log':
+            pred_base = np.expm1(pred_base_raw)
+        else:
+            pred_base = pred_base_raw
+            
+        if pred_base < q33:
+            seg_i = 0
+        elif pred_base <= q66:
+            seg_i = 1
+        else:
+            seg_i = 2
+            
+        pred_seg_raw = segmented_pipes[seg_i].predict(input_df)[0]
+        if target_mode == 'log':
+            pred_price = np.expm1(pred_seg_raw)
+        else:
+            pred_price = pred_seg_raw
+            
+    elif model_type == 'stacking':
+        stack_models = model_pkg['stack_models']
+        meta_model = model_pkg['meta_model']
+        best_target_modes = model_pkg['best_target_modes']
+        
+        preds_dict = {}
+        for m_name, pipe in stack_models.items():
+            pred_raw = pipe.predict(input_df)[0]
+            if best_target_modes.get(m_name, 'log') == 'log':
+                pred_val = np.expm1(pred_raw)
+            else:
+                pred_val = pred_raw
+            preds_dict[m_name] = pred_val
+            
+        X_meta = pd.DataFrame([preds_dict])
+        pred_price = meta_model.predict(X_meta)[0]
+        
     else:
-        pred_price = pred_raw
+        pred_price = 0.0
         
     return max(0.0, pred_price)
 
@@ -136,8 +227,10 @@ def format_price(ty_vnd):
 def run_cli():
     print("=" * 60)
     print(" CHƯƠNG TRÌNH DỰ BÁO GIÁ NHÀ HÀ NỘI (CLI MODE)")
-    print(f" Sử dụng mô hình: {model_name} (Target: {target_mode})")
     print("=" * 60)
+    
+    model_mae_name = saved_data['best_mae_mape']['model_name']
+    model_r2_name = saved_data['best_r2_rmse']['model_name']
     
     while True:
         try:
@@ -187,10 +280,19 @@ def run_cli():
                 continue
             selected_legal = legals[legal_idx]
             
+            # Chọn chế độ tối ưu
+            print("\nChọn chế độ tối ưu:")
+            print(f" 1. Tối ưu MAE/MAPE (Thực tế demo) - {model_mae_name}")
+            print(f" 2. Tối ưu R2/RMSE (Nghiên cứu/Giải thích) - {model_r2_name}")
+            mode_choice = input("Chọn số (1-2, mặc định 1): ").strip()
+            use_r2 = (mode_choice == '2')
+            
             # Tính toán dự báo
-            price_ty = predict_house_price(area, bedrooms, selected_district, selected_type, selected_legal)
+            price_ty = predict_house_price(area, bedrooms, selected_district, selected_type, selected_legal, use_r2_mode=use_r2)
+            selected_pkg = saved_data['best_r2_rmse'] if use_r2 else saved_data['best_mae_mape']
+            
             print("\n" + "*" * 50)
-            print(f" KẾT QUẢ DỰ BÁO:")
+            print(f" KẾT QUẢ DỰ BÁO (Sử dụng mô hình: {selected_pkg['model_name']}):")
             print(f"  - Giá trị dự đoán: {price_ty:.4f} tỷ đồng")
             print(f"  - Quy đổi: {format_price(price_ty)}")
             print("*" * 50)
@@ -216,7 +318,7 @@ try:
         def __init__(self, root):
             self.root = root
             self.root.title("Dự báo Giá nhà Hà Nội - Nhóm Khai phá Dữ liệu")
-            self.root.geometry("620x550")
+            self.root.geometry("620x580")
             self.root.resizable(False, False)
             
             # Thiết lập theme / style
@@ -246,7 +348,7 @@ try:
             
             model_info_label = tk.Label(
                 header_frame, 
-                text=f"Mô hình: {model_name} | Target: {target_mode}", 
+                text="Bộ đôi mô hình tối ưu đã sẵn sàng (MAE/MAPE và R2/RMSE)", 
                 fg="#ffc107", 
                 bg=self.PRIMARY_COLOR,
                 font=("Helvetica", 9, "italic")
@@ -280,7 +382,6 @@ try:
             
             self.combo_dist = ttk.Combobox(form_frame, values=districts, state="readonly", font=("Helvetica", 10))
             self.combo_dist.grid(row=2, column=1, sticky="ew", padx=(10, 0), pady=10)
-            # Chọn quận đầu tiên làm mặc định
             if "Quận Cầu Giấy" in districts:
                 self.combo_dist.set("Quận Cầu Giấy")
             else:
@@ -301,13 +402,24 @@ try:
             self.combo_legal = ttk.Combobox(form_frame, values=legals, state="readonly", font=("Helvetica", 10))
             self.combo_legal.grid(row=4, column=1, sticky="ew", padx=(10, 0), pady=10)
             self.combo_legal.current(0)
+
+            # 6. Chế độ tối ưu
+            lbl_mode = tk.Label(form_frame, text="Chế độ tối ưu:", bg=self.BG_COLOR, fg=self.TEXT_COLOR, font=("Helvetica", 10, "bold"))
+            lbl_mode.grid(row=5, column=0, sticky="w", pady=10)
+            
+            self.combo_mode = ttk.Combobox(form_frame, values=[
+                "Tối ưu MAE/MAPE (Thực tế demo)", 
+                "Tối ưu R2/RMSE (Nghiên cứu/Giải thích)"
+            ], state="readonly", font=("Helvetica", 10))
+            self.combo_mode.grid(row=5, column=1, sticky="ew", padx=(10, 0), pady=10)
+            self.combo_mode.current(0)
             
             # Thiết lập để cột entry giãn nở đều
             form_frame.columnconfigure(1, weight=1)
             
             # Buttons Frame
             btn_frame = tk.Frame(form_frame, bg=self.BG_COLOR)
-            btn_frame.grid(row=5, column=0, columnspan=2, pady=20)
+            btn_frame.grid(row=6, column=0, columnspan=2, pady=20)
             
             # Button style
             self.style.configure('Predict.TButton', font=('Helvetica', 11, 'bold'), background=self.ACCENT_COLOR, foreground='black')
@@ -329,7 +441,7 @@ try:
                 padx=15,
                 pady=15
             )
-            self.result_frame.grid(row=6, column=0, columnspan=2, sticky="ew", pady=(10, 0))
+            self.result_frame.grid(row=7, column=0, columnspan=2, sticky="ew", pady=(10, 0))
             
             self.lbl_result_ty = tk.Label(
                 self.result_frame, 
@@ -372,12 +484,20 @@ try:
                 house_type = self.combo_type.get()
                 legal = self.combo_legal.get()
                 
+                mode_str = self.combo_mode.get()
+                use_r2 = "R2/RMSE" in mode_str
+                
                 # Gọi hàm dự báo
-                price_ty = predict_house_price(area, beds, district, house_type, legal)
+                price_ty = predict_house_price(area, beds, district, house_type, legal, use_r2_mode=use_r2)
+                selected_pkg = saved_data['best_r2_rmse'] if use_r2 else saved_data['best_mae_mape']
                 
                 # Hiển thị kết quả lên GUI
                 self.lbl_result_ty.configure(text=f"{price_ty:.4f} tỷ đồng", fg="#d9534f")
-                self.lbl_result_vn.configure(text=f"Quy đổi: {format_price(price_ty)}", fg=self.PRIMARY_COLOR, font=("Helvetica", 11, "bold"))
+                self.lbl_result_vn.configure(
+                    text=f"Quy đổi: {format_price(price_ty)}\n(Sử dụng mô hình: {selected_pkg['model_name']})", 
+                    fg=self.PRIMARY_COLOR, 
+                    font=("Helvetica", 10, "bold")
+                )
                 
             except ValueError:
                 messagebox.showerror("Lỗi nhập liệu", "Diện tích và Số phòng ngủ phải là giá trị số hợp lệ!")
@@ -392,6 +512,7 @@ try:
                 self.combo_dist.current(0)
             self.combo_type.current(0)
             self.combo_legal.current(0)
+            self.combo_mode.current(0)
             
             self.lbl_result_ty.configure(text="--- tỷ đồng", fg="#999")
             self.lbl_result_vn.configure(text="Vui lòng nhấn nút 'DỰ BÁO GIÁ' sau khi điền thông tin", fg="#555", font=("Helvetica", 10, "italic"))

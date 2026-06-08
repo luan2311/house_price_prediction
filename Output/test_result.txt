@@ -1,8 +1,19 @@
-=== KẾT QUẢ ĐÁNH GIÁ CUỐI CÙNG TRÊN TẬP TEST ===
-Mô hình được chọn: XGBoost
-Chế độ xử lý target: original
-R2 Score: 0.539256
-MAE: 0.698581 tỷ đồng
-RMSE: 0.902089 tỷ đồng
-MAPE: 21.2330%
-MedAE: 0.552667 tỷ đồng
+=== PHÂN TÍCH ĐÁNH GIÁ MÔ HÌNH DỰ BÁO GIÁ NHÀ HÀ NỘI ===
+
+Mô hình được tối ưu và chọn làm chính thức (MAE): Base (Best R2/RMSE) (XGBoost)
+Chế độ xử lý target: log
+
+CHỈ SỐ TRÊN TEST SET:
+ - R2 Score: 0.53665
+ - MAE: 0.69360 tỷ đồng
+ - RMSE: 0.90464 tỷ đồng
+ - MAPE: 20.5280%
+ - MedAE: 0.53494 tỷ đồng
+ - Mean Bias: 0.08860 tỷ đồng
+ - Median Residual: -0.00061 tỷ đồng
+
+=== PHÂN TÍCH THEO PHÂN KHÚC GIÁ ===
+                  Phân khúc  Số mẫu      MAE  MAPE (%)     RMSE  Median residual  Mean residual
+            Cao (> 4.00 tỷ)    2126 0.975794 18.168697 1.198294         0.810053       0.828377
+           Thấp (< 2.90 tỷ)    2133 0.577121 27.883495 0.754831        -0.385613      -0.446950
+Trung bình (2.90 - 4.00 tỷ)    2183 0.532588 15.638717 0.678121        -0.079824      -0.108563
