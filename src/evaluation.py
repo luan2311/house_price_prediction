@@ -8,9 +8,9 @@ from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.base import clone
 
-def calculate_extended_metrics(y_true, y_pred):
+def calculate_extended_metrics(y_true, y_pred, n_features=None):
     """
-    Tính toán các chỉ số đánh giá sai số và hồi quy mở rộng.
+    Tính toán các chỉ số đánh giá sai số và hồi quy mở rộng, bao gồm cả R2 hiệu chỉnh nếu n_features được truyền vào.
     """
     r2 = r2_score(y_true, y_pred)
     mae = mean_absolute_error(y_true, y_pred)
@@ -20,7 +20,8 @@ def calculate_extended_metrics(y_true, y_pred):
     residuals = y_true - y_pred
     mean_bias = np.mean(residuals)
     median_residual = np.median(residuals)
-    return {
+    
+    metrics = {
         'R2': r2,
         'MAE': mae,
         'RMSE': rmse,
@@ -29,6 +30,15 @@ def calculate_extended_metrics(y_true, y_pred):
         'Mean Bias': mean_bias,
         'Median Residual': median_residual
     }
+    
+    if n_features is not None:
+        n = len(y_true)
+        if n > n_features + 1:
+            metrics['Adjusted R2'] = 1 - (1 - r2) * (n - 1) / (n - n_features - 1)
+        else:
+            metrics['Adjusted R2'] = r2
+            
+    return metrics
 
 
 def analyze_stability(X, y, preprocessor, base_estimator, target_mode_mae, seeds, output_dir):
@@ -355,3 +365,140 @@ def plot_feature_importance(importances, features_list, save_path):
     plt.tight_layout()
     plt.savefig(save_path, dpi=300)
     plt.close()
+
+
+def plot_base_model_metrics(comparison_df, best_target_mode, output_dir):
+    """
+    Vẽ các biểu đồ cột so sánh các mô hình cơ sở dựa trên cấu hình target tốt nhất của chúng.
+    Trục hoành là tên các mô hình, trục tung là giá trị của các chỉ số: MAE, RMSE, MAPE (%).
+    """
+    best_rows = []
+    for model_name, target_mode in best_target_mode.items():
+        target_str = target_mode.capitalize()
+        row = comparison_df[(comparison_df['Model'] == model_name) & (comparison_df['Target'] == target_str)]
+        if not row.empty:
+            best_rows.append(row)
+            
+    if not best_rows:
+        return
+        
+    best_df = pd.concat(best_rows).reset_index(drop=True)
+    
+    metrics = ['MAE', 'RMSE', 'MAPE (%)']
+    sns.set_theme(style="whitegrid")
+    
+    for metric in metrics:
+        if metric not in best_df.columns:
+            continue
+            
+        plt.figure(figsize=(10, 6))
+        colors = sns.color_palette("Set2", len(best_df))
+        
+        # Vẽ biểu đồ cột đứng (trục hoành là Model)
+        ax = sns.barplot(
+            x='Model',
+            y=metric,
+            data=best_df,
+            hue='Model',
+            palette=colors,
+            legend=False
+        )
+        
+        # Thêm nhãn giá trị trên đầu mỗi cột
+        for p in ax.patches:
+            height = p.get_height()
+            if not np.isnan(height):
+                if metric == 'MAPE (%)':
+                    label_text = f"{height:.2f}%"
+                elif metric == 'R2':
+                    label_text = f"{height:.4f}"
+                else:
+                    label_text = f"{height:.4f} tỷ"
+                
+                # Căn chỉnh nhãn trên đầu cột
+                ax.annotate(
+                    label_text,
+                    (p.get_x() + p.get_width() / 2., height),
+                    ha='center',
+                    va='bottom',
+                    xytext=(0, 3),
+                    textcoords='offset points',
+                    fontsize=9,
+                    fontweight='bold'
+                )
+                
+        # Tiêu đề và nhãn trục
+        plt.title(f'So sánh chỉ số {metric} giữa các mô hình cơ sở\n(Validation Set - Cấu hình Target tối ưu)', fontsize=12, fontweight='bold')
+        plt.xlabel('Mô hình', fontsize=10)
+        plt.ylabel(metric, fontsize=10)
+        plt.xticks(rotation=15, ha='right')
+        plt.tight_layout()
+        
+        # Tên file ảnh đầu ra
+        filename = f"base_comparison_{metric.replace(' (%)', '').replace(' ', '_').lower()}.png"
+        save_path = os.path.join(output_dir, filename)
+        plt.savefig(save_path, dpi=300)
+        plt.close()
+        print(f"Đã lưu biểu đồ so sánh mô hình cơ sở ({metric}) vào: {save_path}")
+
+
+def plot_base_model_r2_comparison(comparison_df, best_target_mode, output_dir):
+    """
+    Vẽ biểu đồ cột so sánh R2 và Adjusted R2 side-by-side cho các mô hình cơ sở.
+    """
+    best_rows = []
+    for model_name, target_mode in best_target_mode.items():
+        target_str = target_mode.capitalize()
+        row = comparison_df[(comparison_df['Model'] == model_name) & (comparison_df['Target'] == target_str)]
+        if not row.empty:
+            best_rows.append(row)
+            
+    if not best_rows:
+        return
+        
+    best_df = pd.concat(best_rows).reset_index(drop=True)
+    
+    # Lọc ra các cột cần thiết và chuyển về dạng long-format (melt) để vẽ cột đôi
+    r2_df = best_df[['Model', 'R2', 'Adjusted R2']]
+    r2_melted = r2_df.melt(id_vars='Model', var_name='Loại R2', value_name='Giá trị')
+    
+    plt.figure(figsize=(10, 6))
+    
+    # Vẽ biểu đồ cột nhóm (grouped bar chart)
+    ax = sns.barplot(
+        x='Model',
+        y='Giá trị',
+        hue='Loại R2',
+        data=r2_melted,
+        palette='Set1'
+    )
+    
+    # Thêm nhãn giá trị trên đầu mỗi cột
+    for p in ax.patches:
+        height = p.get_height()
+        if not np.isnan(height):
+            ax.annotate(
+                f"{height:.4f}",
+                (p.get_x() + p.get_width() / 2., height),
+                ha='center',
+                va='bottom',
+                xytext=(0, 3),
+                textcoords='offset points',
+                fontsize=8,
+                fontweight='bold'
+            )
+            
+    plt.title('So sánh R2 và R2 Hiệu chỉnh (Adjusted R2) giữa các mô hình cơ sở\n(Validation Set - Cấu hình Target tối ưu)', fontsize=12, fontweight='bold')
+    plt.xlabel('Mô hình', fontsize=10)
+    plt.ylabel('Giá trị', fontsize=10)
+    plt.xticks(rotation=15, ha='right')
+    plt.ylim(0, max(best_df['R2'].max() * 1.15, 1.0 if best_df['R2'].max() > 0.8 else 0.7))
+    plt.legend(title='Loại R2', loc='lower right')
+    plt.tight_layout()
+    
+    save_path = os.path.join(output_dir, 'base_comparison_r2_adjusted.png')
+    plt.savefig(save_path, dpi=300)
+    plt.close()
+    print(f"Đã lưu biểu đồ so sánh R2 kép vào: {save_path}")
+
+

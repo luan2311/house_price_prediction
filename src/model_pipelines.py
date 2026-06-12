@@ -130,8 +130,8 @@ def train_and_eval_pipeline(pipe_name, model_estimator, preprocessor, X_train, y
         pred_test = pipe.predict(X_test)
         pred_val = pipe.predict(X_val)
         
-    metrics_test = calculate_extended_metrics(y_test, pred_test)
-    metrics_val = calculate_extended_metrics(y_val, pred_val)
+    metrics_test = calculate_extended_metrics(y_test, pred_test, n_features=X_test.shape[1])
+    metrics_val = calculate_extended_metrics(y_val, pred_val, n_features=X_val.shape[1])
     return pipe, pred_val, pred_test, metrics_val, metrics_test
 
 
@@ -220,7 +220,7 @@ def train_all_pipelines(
         pred_unit_test = pipe_unit.predict(X_test)
         
     test_pred_unit_total = pred_unit_test * X_test['Diện tích']
-    metrics_unit = calculate_extended_metrics(y_test, test_pred_unit_total)
+    metrics_unit = calculate_extended_metrics(y_test, test_pred_unit_total, n_features=X_test.shape[1])
     pipeline_test_metrics.append({'Pipeline': 'Unit Price Predictor', **metrics_unit})
     final_predictions_test['Unit Price'] = test_pred_unit_total
 
@@ -272,7 +272,7 @@ def train_all_pipelines(
     test_pred_resid = resid_model.predict(X_res_test)
     test_pred_corrected = test_pred_base + test_pred_resid
 
-    metrics_corrected = calculate_extended_metrics(y_test, test_pred_corrected)
+    metrics_corrected = calculate_extended_metrics(y_test, test_pred_corrected, n_features=X_test.shape[1])
     pipeline_test_metrics.append({'Pipeline': 'Residual Corrected Model', **metrics_corrected})
     final_predictions_test['Residual Corrected'] = test_pred_corrected
 
@@ -320,7 +320,7 @@ def train_all_pipelines(
         else:
             test_pred_segmented[i] = segmented_pipes[seg_i].predict(row_df)[0]
 
-    metrics_segmented = calculate_extended_metrics(y_test, test_pred_segmented)
+    metrics_segmented = calculate_extended_metrics(y_test, test_pred_segmented, n_features=X_test.shape[1])
     pipeline_test_metrics.append({'Pipeline': 'Segmented Predictor', **metrics_segmented})
     final_predictions_test['Segmented'] = test_pred_segmented
 
@@ -361,7 +361,7 @@ def train_all_pipelines(
     meta_model.fit(X_meta_val, y_val)
 
     test_pred_stack = meta_model.predict(X_meta_test)
-    metrics_stack = calculate_extended_metrics(y_test, test_pred_stack)
+    metrics_stack = calculate_extended_metrics(y_test, test_pred_stack, n_features=X_test.shape[1])
     pipeline_test_metrics.append({'Pipeline': 'Stacking Regressor', **metrics_stack})
     final_predictions_test['Stacking'] = test_pred_stack
 
@@ -458,21 +458,21 @@ def compare_target_transformations(base_models, preprocessor, X_train, y_train, 
         pipe_orig = Pipeline([('preprocessor', preprocessor), ('regressor', model)])
         pipe_orig.fit(X_train, y_train)
         pred_orig = pipe_orig.predict(X_val)
-        m_orig = calculate_extended_metrics(y_val, pred_orig)
+        m_orig = calculate_extended_metrics(y_val, pred_orig, n_features=X_val.shape[1])
         
         # 2. Dự đoán với Log-transform target
         pipe_log = Pipeline([('preprocessor', preprocessor), ('regressor', model)])
         pipe_log.fit(X_train, np.log1p(y_train))
         pred_log = np.expm1(pipe_log.predict(X_val))
-        m_log = calculate_extended_metrics(y_val, pred_log)
+        m_log = calculate_extended_metrics(y_val, pred_log, n_features=X_val.shape[1])
         
         target_results.append({
-            'Model': name, 'Target': 'Original', 'R2': m_orig['R2'], 'MAE': m_orig['MAE'],
+            'Model': name, 'Target': 'Original', 'R2': m_orig['R2'], 'Adjusted R2': m_orig.get('Adjusted R2', m_orig['R2']), 'MAE': m_orig['MAE'],
             'RMSE': m_orig['RMSE'], 'MAPE (%)': m_orig['MAPE (%)'], 'MedAE': m_orig['MedAE'],
             'Mean Bias': m_orig['Mean Bias'], 'Median Residual': m_orig['Median Residual']
         })
         target_results.append({
-            'Model': name, 'Target': 'Log', 'R2': m_log['R2'], 'MAE': m_log['MAE'],
+            'Model': name, 'Target': 'Log', 'R2': m_log['R2'], 'Adjusted R2': m_log.get('Adjusted R2', m_log['R2']), 'MAE': m_log['MAE'],
             'RMSE': m_log['RMSE'], 'MAPE (%)': m_log['MAPE (%)'], 'MedAE': m_log['MedAE'],
             'Mean Bias': m_log['Mean Bias'], 'Median Residual': m_log['Median Residual']
         })

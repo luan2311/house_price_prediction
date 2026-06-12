@@ -7,7 +7,7 @@ import warnings
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 from sklearn.compose import ColumnTransformer
-from sklearn.ensemble import HistGradientBoostingRegressor, RandomForestRegressor, ExtraTreesRegressor, GradientBoostingRegressor
+from sklearn.ensemble import HistGradientBoostingRegressor, RandomForestRegressor, GradientBoostingRegressor
 
 # Thiết lập chế độ chạy dòng lệnh hiển thị tiếng Việt và tắt cảnh báo
 sys.stdout.reconfigure(encoding='utf-8')
@@ -31,7 +31,9 @@ from src.evaluation import (
     analyze_stability,
     perform_error_analysis,
     generate_all_plots,
-    save_feature_importance
+    save_feature_importance,
+    plot_base_model_metrics,
+    plot_base_model_r2_comparison
 )
 
 # Đảm bảo thư mục Output tồn tại
@@ -92,7 +94,6 @@ print("=========================================================")
 base_models = {
     'Hist Gradient Boosting': HistGradientBoostingRegressor(random_state=RANDOM_STATE),
     'Random Forest': RandomForestRegressor(n_estimators=30, max_depth=12, random_state=RANDOM_STATE, n_jobs=-1),
-    'Extra Trees': ExtraTreesRegressor(n_estimators=30, max_depth=12, random_state=RANDOM_STATE, n_jobs=-1),
     'Gradient Boosting (sklearn)': GradientBoostingRegressor(n_estimators=100, max_depth=6, random_state=RANDOM_STATE)
 }
 
@@ -113,6 +114,12 @@ target_results_df, best_target_mode, val_absolute_errors = compare_target_transf
 validation_comparison_path = os.path.join(OUTPUT_DIR, 'validation_comparison.csv')
 target_results_df.to_csv(validation_comparison_path, index=False)
 print(f"Đã lưu bảng so sánh Target vào {validation_comparison_path}")
+
+# Vẽ các biểu đồ cột đứng so sánh 4 chỉ số chính của mô hình cơ sở
+plot_base_model_metrics(target_results_df, best_target_mode, OUTPUT_DIR)
+
+# Vẽ biểu đồ cột đôi so sánh R2 và Adjusted R2 của các mô hình cơ sở
+plot_base_model_r2_comparison(target_results_df, best_target_mode, OUTPUT_DIR)
 
 print("\n=========================================================")
 print(" PHẦN 4: HYPERPARAMETER TUNING BẰNG OPTUNA")
