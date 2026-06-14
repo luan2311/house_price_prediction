@@ -1,0 +1,228 @@
+1: 11254151256044
+2: BỘ CÔNG THƯƠNG
+3: 3562643513108TRƯỜNG ĐẠI HỌC CÔNG THƯƠNG THÀNH PHỐ HỒ CHÍ MINH
+4: ĐỀ CƯƠNG ĐỒ ÁN HỌC PHẦN
+5: KHAI PHÁ DỮ LIỆU
+6: TÊN ĐỀ TÀI:
+7: ỨNG DỤNG HỌC MÁY NÂNG CAO VÀ CÁC PHƯƠNG PHÁP ENSEMBLE DỰ BÁO GIÁ NHÀ TẠI HÀ NỘI
+8: Học viên thực hiện: Nhóm 5
+9: 1. Nguyễn Văn A-MSSV
+10: 2. Nguyễn Văn B-MSSV
+11: Người hướng dẫn: TS. Phùng Thế Bảo
+12: 415290-5304
+13: BỘ CÔNG THƯƠNG
+14: TRƯỜNG ĐẠI HỌC CÔNG THƯƠNG THÀNH PHỐ HỒ CHÍ MINH
+15: 35915603327402757170238125
+16: ĐỀ CƯƠNG ĐỒ ÁN HỌC PHẦN
+17: KHAI PHÁ DỮ LIỆU
+18: TÊN ĐỀ TÀI:
+19: ỨNG DỤNG HỌC MÁY NÂNG CAO VÀ CÁC PHƯƠNG PHÁP ENSEMBLE DỰ BÁO GIÁ NHÀ TẠI HÀ NỘI
+20: Học viên thực hiện: Tên nhóm
+21: 1. Nguyễn Văn A-MSSV
+22: 2. Nguyễn Văn B-MSSV
+23: Người hướng dẫn: TS. Phùng Thế Bảo
+24: LỜI CAM ĐOAN
+25: Tôi xin cam đoan đề án "Ứng dụng Học máy Nâng cao và Các Phương pháp Ensemble Dự báo Giá nhà tại Hà Nội" là đề tài nghiên cứu độc lập do tôi là tác giả thực hiện dưới sự hướng dẫn của TS.Phùng Thế Bảo. Đồ án chưa được công bố trong bất cứ công trình nghiên cứu nào. Các số liệu và nội dung được trình bày trong đề án là trung thực, có nguồn gốc rõ ràng, hợp lệ và đảm bảo tuân thủ các quy định về bảo vệ quyền sở hữu trí tuệ.
+26: Tôi xin chịu trách nhiệm về toàn bộ nội dung của đề án này!
+27: Tác giả
+28: MỤC LỤC
+29: TOC \o "1-3" \h \z \u MỤC LỤC PAGEREF _Toc208859025 \h i
+30: DANH MỤC TỪ VIẾT TẮT PAGEREF _Toc208859026 \h ii
+31: DANH MỤC HÌNH PAGEREF _Toc208859027 \h iv
+32: LỜI MỞ ĐẦU PAGEREF _Toc208859028 \h v
+33: CHƯƠNG 1: TỔNG QUAN ĐỒ ÁN PAGEREF _Toc208859029 \h 6
+34: 1.1Đặt vấn đề PAGEREF _Toc208859030 \h 6
+35: 1.2Tình hình nghiên cứu và tính mới của đồ án PAGEREF _Toc208859031 \h 6
+36: 1.2.1 Nghiên cứu liên quan PAGEREF _Toc208859032 \h 6
+37: 1.2.2Tính mới của đồ án PAGEREF _Toc208859033 \h 6
+38: 1.3Mục tiêu nghiên cứu PAGEREF _Toc208859034 \h 6
+39: 1.3.1Mục tiêu tổng quát PAGEREF _Toc208859035 \h 6
+40: 1.3.2Mục tiêu nghiên cứu cụ thể PAGEREF _Toc208859036 \h 6
+41: 1.4Đối tượng và quy mô nghiên cứu PAGEREF _Toc208859037 \h 6
+42: 1.4.1Phạm vi PAGEREF _Toc208859038 \h 6
+43: 1.4.2Đối tượng PAGEREF _Toc208859039 \h 6
+44: 1.5Nội dung và kỹ thuật nghiên cứu PAGEREF _Toc208859040 \h 6
+45: 1.5.1Nội dung nghiên cứu PAGEREF _Toc208859041 \h 6
+46: 1.5.2Kỹ thuật nghiên cứu PAGEREF _Toc208859042 \h 6
+47: CHƯƠNG 2: DỰ KIẾN CẤU TRÚC ĐỒ ÁN VÀ KẾ HOẠCH PAGEREF _Toc208859043 \h 7
+48: 2.1 Dự kiến cấu trúc các nội dung nghiên cứu, thực hiện trong đồ án PAGEREF _Toc208859044 \h 7
+49: 2.2 Kế hoạch thực hiện PAGEREF _Toc208859045 \h 7
+50: TÀI LIỆU THAM KHẢO PAGEREF _Toc208859046 \h 9
+51: DANH MỤC TỪ VIẾT TẮT
+52: STT
+53: Từ viết tắt
+54: Tiếng anh
+55: Diễn giải tiếng việt
+56: DANH MỤC HÌNH
+57: LỜI MỞ ĐẦU
+58: CHƯƠNG 1: TỔNG QUAN ĐỒ ÁN
+59: Đặt vấn đề
+60: Thị trường bất động sản đóng vai trò là một trong những cột trụ quan trọng nhất của nền kinh tế quốc dân tại bất kỳ quốc gia nào, đặc biệt là ở các nước đang phát triển như Việt Nam. Trong đó, Thành phố Hà Nội – với tư cách là Thủ đô, trung tâm chính trị, hành chính, văn hóa và kinh tế lớn của cả nước – luôn là thị trường có mức độ giao dịch bất động sản sôi động, phức tạp và có giá trị giao dịch cao bậc nhất. Giá trị của một sản phẩm bất động sản tại Hà Nội bị chi phối bởi một tập hợp đa dạng các yếu tố phức tạp, đan xen lẫn nhau bao gồm: diện tích, số phòng ngủ, vị trí địa lý (quận/huyện cụ thể), loại hình nhà ở (nhà riêng, căn hộ chung cư, nhà mặt phố), giấy tờ pháp lý (đã có sổ đỏ/sổ hồng hay đang trong tình trạng chờ bàn giao), cho tới các yếu tố vĩ mô như quy hoạch đô thị, hạ tầng giao thông và tình hình lạm phát kinh tế.
+61: Tuy nhiên, thị trường bất động sản tại Việt Nam nói chung và Hà Nội nói riêng hiện nay vẫn tồn tại nhiều hạn chế về tính minh bạch thông tin. Việc xác định giá trị của một căn nhà thường được thực hiện thông qua các phương pháp truyền thống như: so sánh trực tiếp của các môi giới bất động sản dựa trên kinh nghiệm cá nhân, hoặc thẩm định giá thủ công. Các phương pháp này bộc lộ những nhược điểm rõ rệt:
+62: Tính cảm tính và thiếu nhất quán: Thẩm định viên hoặc môi giới dễ bị ảnh hưởng bởi tâm lý chủ quan hoặc thông tin bất đối xứng từ thị trường, dẫn đến sự sai lệch lớn về giá trị thực tế.
+63: Chi phí thời gian và nhân lực cao: Việc khảo sát thực tế, đối chiếu giấy tờ pháp lý và so sánh giá trong khu vực tốn nhiều ngày, thậm chí nhiều tuần để hoàn thành cho một bất động sản đơn lẻ.
+64: Không có khả năng xử lý dữ liệu lớn: Các phương pháp thủ công hoàn toàn bất lực trước quy mô dữ liệu hàng ngàn, hàng chục ngàn tin đăng bất động sản thay đổi liên tục theo thời gian thực trên các cổng thông tin điện tử.
+65: Sự phát triển mạnh mẽ của Trí tuệ Nhân tạo (AI), đặc biệt là các kỹ thuật Khai phá dữ liệu (Data Mining) và Học máy (Machine Learning) nâng cao, đã mở ra một hướng tiếp cận mới khoa học, tự động và khách quan hơn. Bằng cách huấn luyện các thuật toán học máy trên các bộ dữ liệu bất động sản quy mô lớn đã được làm sạch, hệ thống có khả năng tự động khám phá ra các quy luật phi tuyến tính phức tạp giữa các đặc trưng đầu vào và giá nhà đất.
+66: Xuất phát từ thực tiễn cấp thiết đó, nhóm nghiên cứu đề xuất đề tài "Ứng dụng Học máy Nâng cao và Các Phương pháp Ensemble Dự báo Giá nhà tại Hà Nội" nhằm xây dựng một giải pháp định giá bất động sản tự động, có độ chính xác cao và khả năng ứng dụng thực tế rõ ràng, hỗ trợ đắc lực cho người mua, người bán và các đơn vị thẩm định giá chuyên nghiệp.
+67: [GỢI Ý CHÈN HÌNH 1.1]
+68: Tên hình: Hình 1.1: Quy trình định giá bất động sản truyền thống dựa trên chuyên viên vs. Định giá tự động bằng học máy.
+69: Mô tả nội dung hình: Sơ đồ so sánh hai quy trình. Quy trình truyền thống (Khảo sát thực tế -> So sánh thủ công -> Báo cáo thẩm định -> Tốn thời gian, dễ sai sót) đối lập với Quy trình tự động bằng học máy (Nhập thông tin -> Feature Engineering -> Mô hình học máy dự báo -> Kết quả lập tức với độ chính xác cao).
+70: Tình hình nghiên cứu và tính mới của đồ án
+71: Nghiên cứu liên quan
+72: Trên thế giới và tại Việt Nam, bài toán dự báo giá nhà đất là một chủ đề nghiên cứu kinh điển nhưng chưa bao giờ giảm đi tính thời sự. Các nghiên cứu ban đầu thường tiếp cận thông qua Mô hình định giá Hedonic (Hedonic Pricing Model) của Rosen (1974), giả định rằng giá trị của một hàng hóa bất động sản bằng tổng các giá trị thành phần của các thuộc tính cấu thành nên nó. Các nghiên cứu này sử dụng phương pháp Hồi quy tuyến tính cổ điển (Ordinary Least Squares - OLS) làm công cụ tính toán chính. Mặc dù OLS mang lại tính giải thích toán học rất cao, nhưng nó bộc lộ điểm yếu cốt tử khi không thể nắm bắt được các mối quan hệ tương tác phi tuyến tính và phân phối đa đỉnh của dữ liệu thực tế.
+73: Với sự phổ biến của Học máy, các thuật toán dựa trên cấu trúc cây quyết định như Decision Tree và Random Forest của Breiman (2001) bắt đầu được ứng dụng rộng rãi. Các mô hình này khắc phục được nhược điểm của hồi quy tuyến tính nhờ khả năng tự động phân mảnh không gian dữ liệu mà không cần giả định phân phối chuẩn của các biến độc lập.
+74: Trong những năm gần đây, các thuật toán Boosting thế hệ mới nổi lên như những công cụ mạnh mẽ nhất đối với dữ liệu dạng bảng (tabular data):
+75: XGBoost (Extreme Gradient Boosting) của Chen & Guestrin (2016) giới thiệu cơ chế tối ưu hóa cấp hai và chính quy hóa để kiểm soát hiện tượng quá khớp (overfitting).
+76: LightGBM của Ke và các cộng sự (2017) tối ưu hóa tốc độ huấn luyện nhờ thuật toán GOSS (Gradient-based One-Side Sampling) và EFB (Exclusive Feature Bundling), đặc biệt thích hợp với dữ liệu lớn.
+77: CatBoost của Prokhorenkova và các cộng sự (2018) giải quyết triệt để bài toán xử lý biến phân loại (categorical features) bằng Ordered Boosting, tránh hiện tượng rò rỉ mục tiêu (target leakage) trong quá trình huấn luyện.
+78: Tại Việt Nam, một số tác giả cũng đã ứng dụng các mô hình học máy cơ bản để dự báo giá đất tại các thành phố lớn như TP. Hồ Chí Minh hay Đà Nẵng. Tuy nhiên, các nghiên cứu này thường chỉ dừng lại ở việc so sánh các thuật toán đơn lẻ trực tiếp trên tập dữ liệu thô, chưa chú trọng sâu vào kỹ thuật Feature Engineering chuyên sâu theo khu vực hành chính, cũng như chưa ứng dụng kỹ thuật tối ưu hóa siêu tham số tự động dạng Bayesian hay kỹ thuật kết hợp mô hình Ensemble nâng cao (như Stacking, Phân khúc).
+79: Tính mới của đồ án
+80: Đồ án này kế thừa các công trình nghiên cứu đi trước và đề xuất các cải tiến mang tính mới đột phá cả về mặt xử lý dữ liệu lẫn thiết kế kiến trúc mô hình:
+81: Thiết kế Hệ thống Đặc trưng Tương tác Cao cấp (Advanced Interaction Features): Thay vì chỉ cung cấp các cột diện tích hay quận huyện một cách độc lập cho mô hình, đồ án thực hiện tạo các biến tương tác chéo phi tuyến như: Diện tích  Quận, Loại hình nhà ở  Quận, Giấy tờ pháp lý  Quận. Điều này phản ánh thực tế thị trường: giá trị một mét vuông đất tại quận Hoàn Kiếm có xu thế và biên độ biến động hoàn toàn khác biệt so với quận Hà Đông. Kỹ thuật này giúp mô hình cây học nhanh hơn và chính xác hơn cấu trúc địa lý đô thị.
+82: Quy trình chống rò rỉ dữ liệu (Anti-data-leakage) nghiêm ngặt: Toàn bộ quá trình chuẩn hóa dữ liệu (StandardScaler) được thiết lập thông qua ColumnTransformer của thư viện scikit-learn, đảm bảo các tham số thống kê (trung bình, độ lệch chuẩn) chỉ được tính toán trên tập Huấn luyện (Train set) rồi mới áp dụng sang tập Kiểm định (Validation set) và Đánh giá (Test set). Điều này ngăn chặn hoàn toàn việc mô hình học trước thông tin từ tập Test, đảm bảo tính khách quan của kết quả đánh giá.
+83: Tối ưu hóa siêu tham số tự động bằng Bayesian Optimization qua thư viện Optuna: Thay thế các phương pháp tìm kiếm truyền thống như Grid Search (tốn tài nguyên) hoặc Random Search (dựa vào may rủi), đồ án áp dụng thuật toán TPE (Tree-structured Parzen Estimator) của Optuna để định hình không gian siêu tham số tối ưu cho các thuật toán Boosting lớn.
+84: Đề xuất và đánh giá 6 cấu trúc Pipeline hồi quy nâng cao: Đồ án không chỉ dừng lại ở các mô hình đơn lẻ mà thiết kế và so sánh 6 hướng tiếp cận Pipeline khác nhau bao gồm: Base Pipeline (mô hình đơn tối ưu), Unit Price Predictor (dự đoán đơn giá rồi nhân ngược diện tích), Residual Corrected Pipeline (mô hình học sai số), Segmented Predictor (chia phân khúc giá để huấn luyện chuyên biệt) và Stacking Regressor (hồi quy đa tầng tích hợp).
+85: [GỢI Ý CHÈN HÌNH 1.2]
+86: Tên hình: Hình 1.2: Phân bố giá nhà thực tế tại Hà Nội trên tập dữ liệu thu thập (Biểu đồ phân phối lệch phải - Right-skewed distribution).
+87: Mô tả nội dung hình: Biểu đồ mật độ phân phối (Density plot) của cột Tong_gia_ty trước khi log-transform để minh họa sự cần thiết của phép biến đổi logarit nhằm đưa dữ liệu về phân phối chuẩn (Normal distribution), hỗ trợ cải thiện hiệu năng học của mô hình.
+88: Mục tiêu nghiên cứu
+89: Mục tiêu tổng quát
+90: Xây dựng thành công một hệ thống khai phá dữ liệu và dự báo tự động giá nhà đất tại khu vực Thành phố Hà Nội đạt độ chính xác cao, hoạt động ổn định trên các tập dữ liệu thực tế và có khả năng tích hợp thành ứng dụng demo trực quan cho người sử dụng cuối.
+91: Mục tiêu nghiên cứu cụ thể
+92: Làm sạch và chuẩn hóa dữ liệu: Loại bỏ triệt để các dữ liệu trùng lặp, xử lý các điểm dị biệt (outliers) toán học về diện tích và giá trị giao dịch để thu được bộ dữ liệu sạch data_clean.csv.
+93: Thực hiện Feature Engineering nâng cao: Sinh các đặc trưng mới (đơn giá phòng ngủ, căn bậc hai diện tích, các biến phân nhóm diện tích/phòng ngủ) và xây dựng hệ thống biến tương tác chéo đa chiều.
+94: Huấn luyện và Tối ưu hóa mô hình: Thiết lập môi trường huấn luyện, chạy công cụ Optuna để tìm siêu tham số tối ưu cho 4 thuật toán Boosting: Hist Gradient Boosting, LightGBM, XGBoost, CatBoost dưới 2 chế độ xử lý mục tiêu (Target gốc và Target Log-transform).
+95: Xây dựng và so sánh các Pipeline: Triển khai lập trình thực tế các Pipeline nâng cao (Stacking, Segmented, Residual Correction, Unit Price) để chọn ra kiến trúc tối ưu nhất về sai số tuyệt đối trung bình (MAE) và tỷ lệ phần trăm sai số tuyệt đối trung bình (MAPE).
+96: Đánh giá độ tin cậy và ổn định: Kiểm định sự biến động sai số của mô hình qua nhiều giá trị Random Seed khác nhau và phân tích cấu trúc sai số theo phân khúc giá cũng như địa bàn hành chính.
+97: Xây dựng ứng dụng Demo: Phát triển ứng dụng dự báo tương tác dòng lệnh trực quan cho phép người dùng nhập trực tiếp thông tin bất động sản và nhận về khoảng giá dự báo chính xác.
+98: Đối tượng và quy mô nghiên cứu
+99: Phạm vi
+100: Phạm vi không gian: Tập trung nghiên cứu thị trường bất động sản thuộc địa bàn các Quận và Huyện của Thành phố Hà Nội (ví dụ: Cầu Giấy, Đống Đa, Ba Đình, Thanh Xuân, Hà Đông, Hai Bà Trưng, Nam Từ Liêm, Bắc Từ Liêm, Long Biên, Tây Hồ, Hoàn Kiếm, Hoàng Mai và các huyện ngoại thành lân cận).
+101: Phạm vi dữ liệu: Bộ dữ liệu bao gồm các thông tin tin rao bán bất động sản thực tế được trích xuất từ các trang mạng đăng tin bất động sản uy tín hàng đầu Việt Nam.
+102: Đối tượng
+103: Đối tượng dự báo (Biến mục tiêu): Giá bán toàn bộ của bất động sản (ký hiệu cột mục tiêu là Tong_gia_ty, đơn vị tính bằng Tỷ đồng Việt Nam).
+104: Các đặc trưng đầu vào (Biến độc lập):
+105: Diện tích: Diện tích sử dụng thực tế của căn nhà (đơn vị: m 2).
+106: Số phòng ngủ: Số lượng phòng ngủ thiết kế trong nhà.
+107: Quận/Huyện: Đơn vị hành chính cấp quận/huyện nơi bất động sản tọa lạc.
+108: Loại hình nhà ở: Phân loại bất động sản (Nhà riêng, Căn hộ chung cư, Nhà mặt phố...).
+109: Giấy tờ pháp lý: Tình trạng sở hữu pháp lý (Sổ đỏ, sổ hồng, đang chờ sổ...).
+110: Nội dung và kỹ thuật nghiên cứu
+111: Nội dung nghiên cứu
+112: Nội dung nghiên cứu của đồ án được triển khai một cách tuần tự và chặt chẽ qua 6 bước chính như mô tả trong Hình 1.3:
+113: [GỢI Ý CHÈN HÌNH 1.3]
+114: Tên hình: Hình 1.3: Sơ đồ khối quy trình thực hiện nghiên cứu của đồ án.
+115: Mô tả nội dung hình: Sơ đồ khối dạng tuyến tính: 1. Thu thập & Làm sạch dữ liệu -> 2. Feature Engineering & Split dữ liệu chống leakage -> 3. Tối ưu tham số bằng Optuna -> 4. Huấn luyện & Đánh giá các Pipeline nâng cao -> 5. Phân tích lỗi chuyên sâu (Error Analysis) -> 6. Triển khai Demo.
+116: Bước 1: Làm sạch dữ liệu đầu vào: Đọc bộ dữ liệu, rà soát loại bỏ các dòng bị trùng lặp thông tin hoàn toàn để đảm bảo tính độc nhất của các mẫu dữ liệu thực nghiệm.
+117: Bước 2: Kỹ thuật đặc trưng (Feature Engineering): Áp dụng các phép biến đổi toán học phi tuyến lên cột diện tích và xây dựng ma trận đặc trưng tương tác chéo một cách tự động.
+118: Bước 3: Thiết lập Pipeline tiền xử lý và Chia tập dữ liệu: Sử dụng tỷ lệ phân chia Train/Val/Test tương ứng là 75%/10%/15%. Thiết lập bộ tiền xử lý ColumnTransformer chỉ scale các biến số liên tục trên tập Train.
+119: Bước 4: So sánh Target Transformation và Tuning: Chạy thử nghiệm các thuật toán để chọn lựa giữa việc huấn luyện trực tiếp trên Giá gốc hay Giá log. Tiến hành chạy Optuna tìm tham số.
+120: Bước 5: Thử nghiệm các kiến trúc Pipeline nâng cao: Huấn luyện Stacking Regressor, Segmented Regressor, Residual Corrected Regressor và so sánh hiệu năng của chúng với các Baseline cơ sở trên Test Set.
+121: Bước 6: Phân tích chuyên sâu và Đóng gói: Phân tích độ ổn định của mô hình qua nhiều Random Seeds, bóc tách sai số theo phân khúc giá và địa bàn quận/huyện để tìm ra điểm hạn chế. Lưu trữ mô hình tối ưu dưới định dạng .pkl và xây dựng giao diện tương tác demo.
+122: Kỹ thuật nghiên cứu
+123: Đồ án sử dụng ngôn ngữ lập trình Python (phiên bản 3.13) làm ngôn ngữ phát triển chính cùng hệ sinh thái thư viện khoa học dữ liệu mạnh mẽ:
+124: Xử lý và tính toán dữ liệu: pandas (đọc, lọc và biến đổi bảng dữ liệu), numpy (thực hiện các phép toán trên mảng, tính log-transform và exponential).
+125: Học máy và mô hình hóa: scikit-learn (cung cấp các mô hình nền tảng như Random Forest, Extra Trees, Gradient Boosting, các công cụ chia dữ liệu, scale dữ liệu và tính toán chỉ số đánh giá), xgboost, lightgbm, catboost (các thư viện Boosting chuyên biệt hiệu năng cao).
+126: Tối ưu hóa siêu tham số: optuna (khung tối ưu hóa Bayesian tự động).
+127: Trực quan hóa dữ liệu: matplotlib và seaborn (vẽ biểu đồ phân phối, biểu đồ so sánh MAE/R2, biểu đồ sai số phần dư và tầm quan trọng đặc trưng).
+128: Môi trường và đóng gói: Sử dụng IDE VSCode/Jupyter Notebook cho việc thử nghiệm nhanh, thư viện pickle để đóng gói mô hình, chạy ứng dụng tương tác thời gian thực trên PowerShell/Terminal.
+129: CHƯƠNG 2:
+130: CƠ SỞ LÝ THUYẾT & KỸ THUẬT ENSEMBLE ĐỀ XUẤT
+131: 3.1 Kiến trúc tổng thể của hệ thống
+132: Hệ thống dự báo giá nhà Hà Nội được thiết kế theo một quy trình khai phá dữ liệu khép kín, tối ưu hóa từ khâu tiền xử lý, trích chọn đặc trưng cho tới việc tích hợp mô hình dự báo nâng cao. Sơ đồ kiến trúc tổng thể của hệ thống được thể hiện qua các khối chức năng chính sau đây:
+133: [GỢI Ý CHÈN HÌNH 3.1]
+134: Tên hình: Hình 3.1: Sơ đồ kiến trúc tổng thể hệ thống dự báo giá nhà Hà Nội.
+135: Mô tả nội dung hình: Sơ đồ khối thể hiện luồng đi của dữ liệu: Bộ dữ liệu thô  Lọc trùng lặp  Feature Engineering  Chia dữ liệu (Train/Val/Test)  Chuẩn hóa số liệu (Scale)  Tối ưu tham số (Optuna)  Huấn luyện 6 mô hình/Pipeline  Đánh giá hiệu năng  Đóng gói mô hình (.pkl)  Giao diện Demo.
+136: Khối Thu thập và Tiền xử lý dữ liệu thô: Tiếp nhận bộ dữ liệu, thực hiện kiểm tra và loại bỏ các bản ghi trùng lặp thông tin nhằm đảm bảo tính khách quan và duy nhất của các mẫu thực nghiệm.
+137: Khối Sinh đặc trưng nâng cao (Feature Engineering): Tính toán và sinh ra các đặc trưng phi tuyến tính, các nhóm phân loại diện tích/phòng ngủ và đặc biệt là hệ ma trận đặc trưng tương tác chéo hành chính.
+138: Khối Phân tách dữ liệu và Chống rò rỉ (Anti-leakage): Thực hiện phân chia dữ liệu thành 3 tập huấn luyện, kiểm định, đánh giá độc lập. Thiết lập cấu trúc scale dữ liệu thông qua pipeline chuẩn của scikit-learn.
+139: Khối Tối ưu hóa siêu tham số (Optuna Tuning): Thiết lập các phiên thử nghiệm tự động dựa trên thuật toán Bayesian để tìm kiếm bộ tham số tốt nhất cho các thuật toán Boosting cơ sở.
+140: Khối Huấn luyện Pipeline nâng cao: Triển khai huấn luyện song song và độc lập 6 kiến trúc hồi quy (bao gồm các mô hình kết hợp Stacking, Segmented, Residual Correction).
+141: Khối Đánh giá và Đóng gói: Đo lường hiệu năng của các Pipeline trên tập Test set bằng bộ chỉ số hồi quy mở rộng, phân tích độ ổn định qua các seeds. Đóng gói mô hình tối ưu ra file best_model.pkl.
+142: Khối Triển khai ứng dụng (Predictor Demo): Cung cấp giao diện dòng lệnh tương tác trực quan cho phép người dùng nhập nhanh các thông số nhà đất và trả về giá dự báo thực tế tức thời.
+143: 3.2 Tiền xử lý dữ liệu và Chống rò rỉ dữ liệu (Anti-data-leakage)
+144: Để xây dựng một mô hình học máy đáng tin cậy, khâu tiền xử lý dữ liệu được thiết kế chặt chẽ nhằm triệt tiêu hoàn toàn hiện tượng quá khớp (overfitting) và rò rỉ thông tin (data leakage) giữa các tập dữ liệu.
+145: 3.2.1 Loại bỏ mẫu trùng lặp
+146: Trong quá trình cào (crawl) dữ liệu từ các website bất động sản, việc một căn nhà được đăng tin nhiều lần ở các thời điểm hoặc tài khoản môi giới khác nhau là rất phổ biến. Nếu giữ nguyên các mẫu trùng lặp này, chúng có thể đồng thời xuất hiện ở cả tập Train và tập Test, dẫn đến việc mô hình "học thuộc lòng" và cho kết quả đánh giá tốt một cách ảo tưởng. Đồ án thực hiện loại bỏ trùng lặp thông qua hàm drop_duplicates() trên toàn bộ các cột thuộc tính trước khi phân chia dữ liệu, đảm bảo mỗi căn nhà trong tập dữ liệu là duy nhất.
+147: 3.2.2 Phân tách dữ liệu Train / Validation / Test nghiêm ngặt
+148: Dữ liệu sau khi làm sạch được phân tách theo tỷ lệ 75% Train / 10% Validation / 15% Test bằng thư viện scikit-learn thông qua hai bước phân tách:
+149: Bước 1: Chia dữ liệu thành tập Huấn luyện+Kiểm định (X_train_val, y_train_val chiếm 85%) và tập Đánh giá độc lập (X_test, y_test chiếm 15%).
+150: Bước 2: Chia tiếp tập X_train_val thành tập Huấn luyện (X_train, y_train chiếm 75% tổng dữ liệu ban đầu) và tập Kiểm định (X_val, y_val chiếm 10% tổng dữ liệu ban đầu). Tập Train dùng để huấn luyện mô hình cơ sở; tập Val dùng để kiểm soát lỗi trong quá trình tối ưu hóa siêu tham số (Optuna) và xác định phân vị chia phân khúc; tập Test hoàn toàn tách biệt, chỉ được sử dụng ở bước cuối cùng để đo lường hiệu năng thực tế của mô hình.
+151: 3.2.3 Quy trình tiền xử lý số liệu qua ColumnTransformer
+152: Để ngăn ngừa data leakage từ tập Val và Test sang tập Train qua bước chuẩn hóa, đồ án xây dựng đối tượng ColumnTransformer như sau:
+153: python
+154: preprocessor = ColumnTransformer(
+155: transformers=[
+156: ('num', StandardScaler(), NUM_COLS)
+157: ],
+158: remainder='passthrough'
+159: )
+160: Ở đây, chỉ có các cột số liên tục (NUM_COLS gồm Diện tích và Số phòng ngủ) được đưa vào bộ chuẩn hóa StandardScaler để đưa về dạng trung bình bằng 0 và độ lệch chuẩn bằng 1. Các biến phân loại đã được mã hóa one-hot (như Quận_*, Loại hình nhà ở_*, Giấy tờ pháp lý_*) được giữ nguyên giá trị 0/1 bằng tham số passthrough. Hàm .fit() của preprocessor chỉ được gọi trên tập Train để tính toán trung bình và phương sai của tập Train. Sau đó, tập Val và tập Test được chuẩn hóa bằng hàm .transform() sử dụng chính các thông số đã tính từ tập Train đó.
+161: 3.3 Kỹ thuật sinh đặc trưng nâng cao (Advanced Feature Engineering)
+162: Tính năng Feature Engineering quyết định phần lớn sự vượt trội về độ chính xác của đồ án. Hàm perform_advanced_feature_engineering trong module feature_engineering.py thực hiện sinh ra 4 nhóm đặc trưng mới:
+163: [GỢI Ý CHÈN HÌNH 3.2]
+164: Tên hình: Hình 3.2: Sơ đồ quy trình trích chọn đặc trưng (Feature Engineering) nâng cao.
+165: Mô tả nội dung hình: Sơ đồ thể hiện từ 5 đặc trưng gốc (Diện tích, Phòng ngủ, Quận, Loại hình, Pháp lý) sinh ra các biến tỷ lệ, biến phi tuyến, biến phân nhóm và ma trận biến tương tác chéo khổng lồ.
+166: 3.3.1 Đặc trưng tỷ lệ liên tục
+167: Diện tích mới phòng (Dien_tich_moi_phong): Được tính bằng tỷ lệ giữa diện tích đất chia cho số phòng ngủ. Đặc trưng này phản ánh không gian sinh hoạt trung bình trên mỗi phòng ngủ của căn nhà:  Các căn hộ cao cấp hoặc biệt thự thường có chỉ số này lớn hơn so với nhà trọ bình dân hoặc nhà nhiều phòng ngủ nhỏ cho thuê.
+168: 3.3.2 Biến đổi phi tuyến đặc trưng liên tục
+169: Log diện tích (log_dien_tich): Áp dụng phép toán  lên diện tích nhằm nén khoảng biến thiên diện tích cực lớn của biệt thự/nhà mặt phố.
+170: Căn bậc hai diện tích (sqrt_dien_tich): Áp dụng phép toán căn bậc hai để tạo mối quan hệ phi tuyến dạng parabol giữa diện tích và giá nhà đất.
+171: 3.3.3 Rời rạc hóa đặc trưng số (Binning Features)
+172: Các thuật toán học máy dạng cây đôi khi gặp khó khăn trong việc nắm bắt các ngưỡng ranh giới tâm lý của người mua nhà (ví dụ: người mua thường tìm nhà dưới 30m², từ 30-40m²...). Đồ án thực hiện rời rạc hóa các cột số liên tục thành các cột nhị phân (0 hoặc 1):
+173: Nhóm diện tích: Tạo ra 5 đặc trưng nhị phân đại diện cho 5 phân khúc diện tích phổ biến: <30m², 30-40m², 40-50m², 50-70m², và >70m².
+174: Nhóm phòng ngủ: Tạo ra 4 đặc trưng nhị phân đại diện cho số phòng ngủ: 1 phòng ngủ, 2 phòng ngủ, 3 phòng ngủ, và từ 4 phòng ngủ trở lên.
+175: 3.3.4 Thiết lập ma trận biến tương tác chéo (Interaction Terms)
+176: Mối quan hệ giữa diện tích, loại hình nhà ở và giá cả tại Hà Nội phụ thuộc cực kỳ lớn vào vị trí hành chính. Một mét vuông tại quận Hoàn Kiếm có giá trị cao hơn hàng chục lần so với một mét vuông tại các huyện ngoại thành như Chương Mỹ hay Mỹ Đức. Để giúp các mô hình học máy nắm bắt trực tiếp quy luật phân vùng địa lý này, đồ án sinh ra các biến tương tác chéo:
+177: Tương tác Diện tích  Quận/Huyện:
+178: Tương tác Loại hình nhà ở  Quận/Huyện: Phản ánh sự chênh lệch giá trị của các phân khúc nhà riêng hay căn hộ chung cư giữa các quận trung tâm và ngoại thành:
+179: Tương tác Giấy tờ pháp lý  Quận/Huyện: Đo lường mức độ ảnh hưởng của sổ đỏ/sổ hồng tới giá nhà ở từng khu vực cụ thể.
+180: Tương tác Số phòng ngủ  Loại hình nhà ở: Thể hiện cấu trúc thiết kế phổ biến của từng loại hình bất động sản.
+181: 3.4 Thiết kế chi tiết 6 cấu trúc Pipeline hồi quy đề xuất
+182: Để tìm ra mô hình dự báo tối ưu nhất, đồ án xây dựng và thực nghiệm đồng thời 6 cấu trúc Pipeline hồi quy nâng cao trong module model_pipelines.py:
+183: [GỢI Ý CHÈN HÌNH 3.3]
+184: Tên hình: Hình 3.3: Sơ đồ kiến trúc Stacking Regressor đa tầng và Segmented Regressor phân khúc giá.
+185: Mô tả nội dung hình: Sơ đồ 2 phần. Phần Stacking: Tầng 1 (LightGBM, XGBoost, CatBoost) dự báo -> Tầng 2 (Meta-Regressor Ridge) tổng hợp ra kết quả. Phần Segmented: Dự báo sơ bộ -> Chia 3 phân vị (Thấp/Vừa/Cao) -> Chuyển vào 3 mô hình chuyên biệt huấn luyện tương ứng.
+186: 3.4.1 Pipeline 1: Base Pipeline (Tối ưu MAE)
+187: Sử dụng thuật toán học máy đơn lẻ tốt nhất (có điểm MAE thấp nhất trên tập Validation sau khi tối ưu tham số bằng Optuna). Mô hình được huấn luyện trên Target đã qua phép biến đổi logarit  để giảm thiểu tác động của các căn nhà giá trị ngoại lai, sau đó lấy hàm ngược  để đưa ra dự báo giá cuối cùng.
+188: 3.4.2 Pipeline 2: Base Pipeline (Tối ưu R2)
+189: Huấn luyện thuật toán đơn lẻ tốt nhất dựa trên tiêu chí tối đa hóa hệ số xác định  (đại diện cho khả năng giải thích phương sai của dữ liệu). Mô hình này tập trung giảm thiểu sai số bình phương trung bình (MSE), tức là phạt nặng các lỗi dự đoán lớn.
+190: 3.4.3 Pipeline 3: Unit Price Predictor Pipeline (Dự báo Đơn giá)
+191: Thay vì dự báo tổng giá bán trực tiếp, Pipeline này tiếp cận bài toán từ góc độ định giá của các chuyên gia bất động sản:
+192: Tính biến mục tiêu mới:  (tỷ đồng/).
+193: Áp dụng biến đổi logarit lên đơn giá: .
+194: Huấn luyện mô hình cơ sở để dự báo .
+195: Khi dự báo trên tập mẫu mới: Mô hình dự báo ra , thực hiện nghịch đảo log để lấy , sau đó nhân ngược lại với Diện tích thực tế của căn nhà để thu được tổng giá trị dự báo cuối cùng:
+196: 3.4.4 Pipeline 4: Residual Corrected Pipeline (Hiệu chỉnh Sai số phần dư)
+197: Pipeline này hoạt động dựa trên nguyên lý sửa sai (error correction) đa cấp:
+198: Sử dụng mô hình chính  để đưa ra dự báo sơ bộ  trên tập dữ liệu.
+199: Tính toán sai số phần dư thực tế trên tập huấn luyện: .
+200: Thực hiện phân nhóm (binning) giá trị dự đoán  thành đặc trưng mới pred_base_binned.
+201: Huấn luyện một mô hình phụ chuyên biệt  để dự báo giá trị sai số  dựa trên toàn bộ các đặc trưng ban đầu kết hợp với biến  và pred_base_binned.
+202: Kết quả dự báo cuối cùng là tổng dự báo của mô hình chính và mô hình sửa sai:
+203: 3.4.5 Pipeline 5: Segmented Predictor Pipeline (Mô hình Phân khúc)
+204: Thị trường nhà đất Hà Nội được chia tách thành các phân khúc giá rất rõ rệt: nhà bình dân (dưới 3 tỷ), nhà trung cấp (3 - 5 tỷ) và biệt thự/nhà mặt phố cao cấp (trên 5 tỷ). Mỗi phân khúc có quy luật định giá hoàn toàn khác nhau. Pipeline phân khúc được thiết kế như sau:
+205: Chạy mô hình cơ sở để dự báo giá sơ bộ trên tập Validation.
+206: Tính toán các giá trị phân vị  (ký hiệu là ) và  (ký hiệu là ) của giá trị dự báo sơ bộ trên tập Validation để phân tách dữ liệu thành 3 phân khúc (Thấp, Trung bình, Cao).
+207: Chia tập dữ liệu huấn luyện Train thành 3 tập con dựa trên phân khúc giá trị dự báo tương ứng.
+208: Huấn luyện 3 mô hình Boosting độc lập và chuyên biệt cho từng tập dữ liệu phân khúc tương ứng.
+209: Khi dự báo: mô hình cơ sở dự báo sơ bộ để xác định mẫu dữ liệu thuộc phân khúc nào, sau đó chuyển mẫu đó tới mô hình chuyên biệt của phân khúc đó để lấy kết quả cuối cùng.
+210: 3.4.6 Pipeline 6: Stacking Regressor Pipeline (Hồi quy đa tầng Stacking)
+211: Stacking là phương pháp Ensemble nâng cao sử dụng mô hình học máy đa tầng để kết hợp sức mạnh của nhiều thuật toán cơ sở:
+212: Tầng 1 (Base Models): Huấn luyện đồng thời 3 thuật toán Boosting mạnh nhất là LightGBM, XGBoost, CatBoost trên tập dữ liệu huấn luyện. Mỗi mô hình đưa ra một kết quả dự báo độc lập cho từng mẫu dữ liệu.
+213: Tầng 2 (Meta-Model): Sử dụng thuật toán hồi quy Ridge (Ridge Regression - Hồi quy tuyến tính có chính quy hóa L2) làm Meta-Model. Đầu vào của Meta-Model là ma trận chứa các kết quả dự đoán của các mô hình ở Tầng 1. Meta-Model học cách gán trọng số tối ưu cho từng mô hình cơ sở để đưa ra dự báo tổng hợp cuối cùng nhằm triệt tiêu sai lệch chéo giữa các thuật toán.
+214: TÀI LIỆU THAM KHẢO
+215: Rosen, S. (1974). Hedonic prices and implicit markets: product differentiation in pure competition. Journal of Political Economy, 82(1), 34-55.
+216: Breiman, L. (2001). Random forests. Machine Learning, 45(1), 5-32.
+217: Chen, T., & Guestrin, C. (2016). XGBoost: A scalable tree boosting system. In Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (pp. 785-794).
+218: Ke, G., Meng, Q., Finley, T., Wang, T., Chen, W., Ma, W., ... & Liu, T. Y. (2017). LightGBM: A highly efficient gradient boosting decision tree. Advances in Neural Information Processing Systems, 30, 3146-3154.
+219: Prokhorenkova, L., Gusev, G., Vorobev, A., Dorogush, A. V., & Gulin, A. (2018). CatBoost: unbiased boosting with categorical features. Advances in Neural Information Processing Systems, 31, 6638-6648.
+220: Akiba, T., Sano, S., Yanase, T., Ohta, T., & Koyama, M. (2019). Optuna: A next-generation hyperparameter optimization framework. In Proceedings of the 25th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (pp. 2623-2631).
+221: Geurts, P., Ernst, D., & Wehenkel, L. (2006). Extremely randomized trees. Machine Learning, 63(1), 3-42.
+222: Friedman, J. H. (2001). Greedy function approximation: a gradient boosting machine. Annals of Statistics, 1189-1232.
+223: Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., ... & Duchesnay, E. (2011). Scikit-learn: Machine learning in Python. Journal of Machine Learning Research, 12(Oct), 2825-2830.
+224: Chen, T., & Guestrin, C. (2016). XGBoost: A scalable tree boosting system. In Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (pp. 785-794).
+225: Ke, G., Meng, Q., Finley, T., Wang, T., Chen, W., Ma, W., ... & Liu, T. Y. (2017). LightGBM: A highly efficient gradient boosting decision tree. Advances in Neural Information Processing Systems, 30, 3146-3154.
+226: Prokhorenkova, L., Gusev, G., Vorobev, A., Dorogush, A. V., & Gulin, A. (2018). CatBoost: unbiased boosting with categorical features. Advances in Neural Information Processing Systems, 31, 6638-6648.
+227: Bergstra, J., Bardenet, R., Bengio, Y., & Kégl, B. (2011). Algorithms for hyper-parameter optimization. Advances in Neural Information Processing Systems, 24, 2546-2554.
+228: Akiba, T., Sano, S., Yanase, T., Ohta, T., & Koyama, M. (2019). Optuna: A next-generation hyperparameter optimization framework. In Proceedings of the 25th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (pp. 2623-2631).

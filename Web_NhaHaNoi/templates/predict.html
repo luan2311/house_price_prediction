@@ -1,0 +1,90 @@
+{% extends 'layout.html' %}
+
+{% block title %}Định Giá Nhà Đất - Dự Báo Giá Nhà Hà Nội{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 800px; margin: 0 auto;">
+    <h3 class="card-title">Hệ Thống Định Giá Bất Động Sản Hà Nội</h3>
+    <p style="color: var(--text-secondary); margin-bottom: 20px; font-size: 0.95rem;">
+        Vui lòng điền đầy đủ các thông tin thuộc tính của căn nhà dưới đây để mô hình học máy đưa ra khoảng định giá dự báo chính xác nhất.
+    </p>
+
+    <!-- Form nhập dữ liệu -->
+    <form id="predict-form">
+        <div class="form-grid">
+            <!-- Diện tích -->
+            <div class="form-group">
+                <label for="area" class="form-label">Diện tích đất thực tế (m²):</label>
+                <input type="number" step="any" id="area" class="form-input" placeholder="Ví dụ: 55.5" required>
+            </div>
+
+            <!-- Số phòng ngủ -->
+            <div class="form-group">
+                <label for="bedrooms" class="form-label">Số lượng phòng ngủ:</label>
+                <select id="bedrooms" class="form-input">
+                    <option value="1">1 phòng ngủ</option>
+                    <option value="2">2 phòng ngủ</option>
+                    <option value="3" selected>3 phòng ngủ</option>
+                    <option value="4">4 phòng ngủ</option>
+                    <option value="5">5 phòng ngủ</option>
+                    <option value="6">Từ 6 phòng ngủ trở lên</option>
+                </select>
+            </div>
+
+            <!-- Quận / Huyện -->
+            <div class="form-group">
+                <label for="district" class="form-label">Chọn Quận / Huyện:</label>
+                <select id="district" class="form-input">
+                    {% for d in districts %}
+                        <option value="{{ d }}" {% if d == 'Quận Cầu Giấy' %}selected{% endif %}>{{ d }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Loại hình nhà ở -->
+            <div class="form-group">
+                <label for="house_type" class="form-label">Loại hình nhà ở:</label>
+                <select id="house_type" class="form-input">
+                    {% for ht in house_types %}
+                        <option value="{{ ht }}">{{ ht }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Giấy tờ pháp lý -->
+            <div class="form-group">
+                <label for="legal" class="form-label">Giấy tờ pháp lý:</label>
+                <select id="legal" class="form-input">
+                    {% for l in legals %}
+                        <option value="{{ l }}">{{ l }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Chế độ tối ưu -->
+            <div class="form-group">
+                <label for="mode" class="form-label">Chế độ tối ưu của mô hình:</label>
+                <select id="mode" class="form-input">
+                    <option value="mae" selected>Tối ưu MAE/MAPE (Thực tế tốt nhất)</option>
+                    <option value="r2">Tối ưu R2/RMSE (Đa tầng Stacking)</option>
+                </select>
+            </div>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <button type="submit" id="submit-btn" class="btn btn-primary btn-block">DỰ BÁO GIÁ</button>
+        </div>
+    </form>
+
+    <!-- Hộp lỗi -->
+    <div id="error-box" class="error-box"></div>
+
+    <!-- Hộp hiển thị kết quả dự đoán -->
+    <div id="result-box" class="result-box">
+        <h4 class="result-title">Kết Quả Định Giá Dự Báo</h4>
+        <div id="result-value-ty" class="result-value-ty">--- tỷ đồng</div>
+        <div id="result-value-text" class="result-value-text">Quy đổi: ---</div>
+        <div id="result-meta" class="result-meta">(Sử dụng mô hình: ---)</div>
+    </div>
+</div>
+{% endblock %}

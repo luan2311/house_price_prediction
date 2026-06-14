@@ -1,0 +1,141 @@
+{% extends 'layout.html' %}
+
+{% block title %}Biểu Đồ Phân Tích - Định Giá Nhà Hà Nội{% endblock %}
+
+{% block content %}
+<!-- Metrics Table Card -->
+<div class="card">
+    <h3 class="card-title">So Sánh Hiệu Năng Các Pipeline Đề Xuất (Test Set)</h3>
+    <p style="color: var(--text-secondary); margin-bottom: 20px; font-size: 0.95rem;">
+        Bảng số liệu dưới đây so sánh kết quả thực tế thu được của 6 kiến trúc Pipeline hồi quy nâng cao trên tập Test độc lập (không rò rỉ dữ liệu).
+    </p>
+
+    <div class="table-responsive">
+        <table class="metrics-table">
+            <thead>
+                <tr>
+                    <th>Kiến trúc Pipeline</th>
+                    <th>Hệ số xác định R²</th>
+                    <th>MAE (Tỷ VNĐ)</th>
+                    <th>RMSE (Tỷ VNĐ)</th>
+                    <th>MAPE (%)</th>
+                    <th>Mean Bias (Tỷ VNĐ)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="best-row">
+                    <td>Stacking Regressor (Meta-model Ridge)</td>
+                    <td>0.5434 (Tốt nhất)</td>
+                    <td>0.6957</td>
+                    <td>0.8980 (Tốt nhất)</td>
+                    <td>21.10%</td>
+                    <td>-0.0010 (Tốt nhất)</td>
+                </tr>
+                <tr class="best-row">
+                    <td>Base Model (XGBoost Log Target)</td>
+                    <td>0.5367</td>
+                    <td>0.6936 (Tốt nhất)</td>
+                    <td>0.9046</td>
+                    <td>20.53% (Tốt nhất)</td>
+                    <td>0.0886</td>
+                </tr>
+                <tr>
+                    <td>Base Model (LightGBM Log Target)</td>
+                    <td>0.5359</td>
+                    <td>0.6941</td>
+                    <td>0.9054</td>
+                    <td>20.54%</td>
+                    <td>0.0891</td>
+                </tr>
+                <tr>
+                    <td>Unit Price Predictor Pipeline</td>
+                    <td>0.5420</td>
+                    <td>0.6945</td>
+                    <td>0.8994</td>
+                    <td>20.98%</td>
+                    <td>0.0193</td>
+                </tr>
+                <tr>
+                    <td>Residual Corrected Pipeline</td>
+                    <td>0.5384</td>
+                    <td>0.6974</td>
+                    <td>0.9029</td>
+                    <td>21.06%</td>
+                    <td>0.0088</td>
+                </tr>
+                <tr style="background-color: #fef2f2; color: #991b1b;">
+                    <td style="color: #991b1b; font-weight: 600;">Segmented Predictor Pipeline</td>
+                    <td>0.1777</td>
+                    <td>0.9673</td>
+                    <td>1.2051</td>
+                    <td>28.98%</td>
+                    <td>0.5615</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div style="background-color: var(--bg-secondary); padding: 15px; border-radius: 8px; font-size: 0.9rem;">
+        <strong>Nhận xét chuyên sâu:</strong>
+        <ul style="margin-left: 20px; margin-top: 5px; color: var(--text-secondary);">
+            <li><strong>Stacking Regressor</strong> đạt hiệu năng tối ưu về mặt giải thích phương sai và giảm sai số RMSE, đồng thời Mean Bias xấp xỉ bằng 0 (triệt tiêu lệch hệ thống tốt nhất).</li>
+            <li><strong>Base Model (XGBoost Log)</strong> đạt sai số tuyệt đối trung bình (MAE) thấp nhất (~693.6 triệu VNĐ) và MAPE tối ưu nhất, là mô hình lý tưởng nhất cho việc demo thực tiễn.</li>
+            <li><strong>Segmented Predictor</strong> cho hiệu năng rất kém do việc phân khúc làm giảm kích thước dữ liệu huấn luyện của các mô hình con.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- Gallery Section -->
+<div class="card">
+    <h3 class="card-title">Thư Viện Ảnh Trực Quan Hóa Thực Nghiệm</h3>
+    <p style="color: var(--text-secondary); margin-bottom: 35px; font-size: 0.95rem;">
+        Các biểu đồ khoa học dữ liệu được trích xuất trực tiếp trong quá trình phân tích và huấn luyện mô hình.
+    </p>
+
+    <div class="gallery-grid">
+        <!-- Feature Importance -->
+        <div class="gallery-card">
+            <div class="gallery-image-container">
+                <img src="/output_images/feature_importance.png" alt="Độ quan trọng đặc trưng" class="gallery-image">
+            </div>
+            <div class="gallery-info">
+                <h4 class="gallery-title">Tầm Quan Trọng Đặc Trưng (Feature Importance)</h4>
+                <p class="gallery-desc">Biểu đồ trích xuất từ LightGBM chỉ rõ Diện tích là đặc trưng quyết định nhất, theo sau là các biến tương tác chéo hành chính (Diện tích x Tây Hồ, Diện tích x Cầu Giấy).</p>
+            </div>
+        </div>
+
+        <!-- Evaluation Plots -->
+        <div class="gallery-card">
+            <div class="gallery-image-container">
+                <img src="/output_images/evaluation_plots.png" alt="Biểu đồ sai số mô hình" class="gallery-image">
+            </div>
+            <div class="gallery-info">
+                <h4 class="gallery-title">Biểu Đồ Đánh Giá Sai Số (Residual Plots)</h4>
+                <p class="gallery-desc">Mô phỏng Thực tế vs Dự báo, tần suất sai số phần dư (hình chuông chuẩn đối xứng qua vạch 0) thể hiện tính ngẫu nhiên của sai số dự đoán.</p>
+            </div>
+        </div>
+
+        <!-- Model Comparison -->
+        <div class="gallery-card">
+            <div class="gallery-image-container">
+                <img src="/output_images/model_comparison_boxplot.png" alt="So sánh mô hình" class="gallery-image">
+            </div>
+            <div class="gallery-info">
+                <h4 class="gallery-title">Phân Phối Sai Số Tuyệt Đối (Boxplot Comparison)</h4>
+                <p class="gallery-desc">So sánh biên độ sai số tuyệt đối trên tập Validation của các thuật toán Boosting cơ sở (LightGBM, XGBoost, CatBoost, HistGB).</p>
+            </div>
+        </div>
+
+        <!-- Residual Analysis -->
+        <div class="gallery-card">
+            <div class="gallery-image-container">
+                <img src="/output_images/residual_analysis.png" alt="Phân tích phần dư nâng cao" class="gallery-image">
+            </div>
+            <div class="gallery-info">
+                <h4 class="gallery-title">Phân Tích Sai Số Theo Khoảng Giá & Khu Vực</h4>
+                <p class="gallery-desc">Trực quan hóa độ lệch bias ở nhóm giá trị lớn (> 4 tỷ) và phân bổ sai số phần dư theo từng quận hành chính.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

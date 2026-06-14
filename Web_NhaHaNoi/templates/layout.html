@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Định giá Nhà ở Hà Nội{% endblock %}</title>
+    <!-- Nhúng CSS tùy chỉnh -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block head %}{% endblock %}
+</head>
+<body>
+
+    <!-- Thanh Điều Hướng (Navbar) -->
+    <nav class="navbar">
+        <div class="container navbar-container">
+            <a href="/" class="navbar-brand">
+                <span>🏠</span> Định Giá Nhà Hà Nội
+            </a>
+            <ul class="navbar-menu">
+                <li><a href="/" class="navbar-link {% if request.path == '/' %}active{% endif %}">Trang Chủ</a></li>
+                <li><a href="/predict" class="navbar-link {% if request.path == '/predict' %}active{% endif %}">Định Giá Nhà</a></li>
+                <li><a href="/analytics" class="navbar-link {% if request.path == '/analytics' %}active{% endif %}">Biểu Đồ Phân Tích</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Nội Dung Chính -->
+    <main class="main-content">
+        <div class="container">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <!-- Chân Trang (Footer) -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Đồ Án Khai Phá Dữ Liệu - Thực Hiện Bởi <span>Nhóm 5</span>. Giảng Viên Hướng Dẫn: <span>ThS. Nguyễn Thị Thùy Trang</span>.</p>
+        </div>
+    </footer>
+
+    <!-- Nhúng Javascript tùy chỉnh -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

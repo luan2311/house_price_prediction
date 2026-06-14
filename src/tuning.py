@@ -8,6 +8,7 @@ from sklearn.base import clone
 # Thiết lập tắt cảnh báo từ Optuna
 OPTUNA_AVAILABLE = False
 try:
+    # pyrefly: ignore [missing-import]
     import optuna
     optuna.logging.set_verbosity(optuna.logging.WARNING)
     OPTUNA_AVAILABLE = True

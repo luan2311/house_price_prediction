@@ -1,0 +1,77 @@
+{% extends 'layout.html' %}
+
+{% block title %}Trang Chủ - Định Giá Nhà Ở Hà Nội{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero">
+    <h1 class="hero-title">ĐỊNH GIÁ BẤT ĐỘNG SẢN TỰ ĐỘNG</h1>
+    <p class="hero-subtitle">Đồ án Học phần: "Ứng dụng Học máy Nâng cao và Các Phương pháp Ensemble Dự báo Giá nhà tại Hà Nội" - Hướng tiếp cận khoa học, khách quan, và không rò rỉ dữ liệu.</p>
+    <a href="/predict" class="btn btn-primary" style="margin-top: 10px;">Bắt đầu Định giá Ngay</a>
+</div>
+
+<!-- Stats Grid -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-value">{{ stats.total_listings }}</div>
+        <div class="stat-label">Số mẫu dữ liệu sạch độc nhất</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">{{ stats.best_r2 }}</div>
+        <div class="stat-label">Hệ số xác định R² (Stacking)</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">{{ stats.best_mae }} Tỷ</div>
+        <div class="stat-label">Sai số tuyệt đối trung bình (MAE)</div>
+    </div>
+</div>
+
+<!-- Project Workflow Card -->
+<div class="card">
+    <h3 class="card-title">Quy trình Khai phá Dữ liệu Đề xuất (CRISP-DM)</h3>
+    <div class="workflow-steps">
+        <div class="step-item">
+            <div class="step-num">1</div>
+            <div class="step-content">
+                <h4>Thu thập & Tiền xử lý Dữ liệu thô</h4>
+                <p>Thực hiện bóc tách số liệu bằng Regex, loại bỏ các biến khuyết thiếu nặng hơn 50% (Dài, Rộng, Số tầng) và quy đổi tất cả các đơn vị giá ra đơn vị thống nhất là Tỷ đồng.</p>
+            </div>
+        </div>
+        <div class="step-item">
+            <div class="step-num">2</div>
+            <div class="step-content">
+                <h4>Chống rò rỉ dữ liệu (Anti-Leakage)</h4>
+                <p>Loại bỏ triệt để 24,151 mẫu trùng lặp và các biến gây rò rỉ mục tiêu (Đơn giá/m²). Áp dụng chia tập dữ liệu nghiêm ngặt và chuẩn hóa StandardScaler thông qua ColumnTransformer chỉ fit trên tập Train.</p>
+            </div>
+        </div>
+        <div class="step-item">
+            <div class="step-num">3</div>
+            <div class="step-content">
+                <h4>Trích chọn đặc trưng nâng cao (Feature Engineering)</h4>
+                <p>Xây dựng hệ ma trận đặc trưng tương tác chéo hành chính (Diện tích x Quận, Loại hình x Quận) phản ánh đúng tính phi tuyến tính của thị trường bất động sản theo từng khu vực địa lý Hà Nội.</p>
+            </div>
+        </div>
+        <div class="step-item">
+            <div class="step-num">4</div>
+            <div class="step-content">
+                <h4>Tối ưu hóa siêu tham số (Optuna Tuning)</h4>
+                <p>Sử dụng thuật toán tối ưu Bayesian (Tree-structured Parzen Estimator) của thư viện Optuna để tự động tìm bộ siêu tham số tối ưu nhất cho các thuật toán Boosting lớn (XGBoost, LightGBM, CatBoost).</p>
+            </div>
+        </div>
+        <div class="step-item">
+            <div class="step-num">5</div>
+            <div class="step-content">
+                <h4>Huấn luyện 6 kiến trúc Pipeline nâng cao</h4>
+                <p>Thực hiện lập trình thực nghiệm đồng thời 6 Pipeline hồi quy khác nhau bao gồm hồi quy cơ sở, hồi quy đơn giá, hiệu chỉnh sai số phần dư (Residual Correction) và hồi quy đa tầng Stacking.</p>
+            </div>
+        </div>
+        <div class="step-item">
+            <div class="step-num">6</div>
+            <div class="step-content">
+                <h4>Triển khai giao diện ứng dụng</h4>
+                <p>Đóng gói mô hình tối ưu ra file best_model.pkl phục vụ dự báo trực quan thời gian thực trên cả giao diện Tkinter cục bộ và ứng dụng Web Flask.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
