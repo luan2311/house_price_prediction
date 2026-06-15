@@ -6,8 +6,8 @@
 <!-- Hero Section -->
 <div class="hero">
     <h1 class="hero-title">ĐỊNH GIÁ BẤT ĐỘNG SẢN TỰ ĐỘNG</h1>
-    <p class="hero-subtitle">Đồ án Học phần: "Ứng dụng Học máy Nâng cao và Các Phương pháp Ensemble Dự báo Giá nhà tại Hà Nội" - Hướng tiếp cận khoa học, khách quan, và không rò rỉ dữ liệu.</p>
-    <a href="/predict" class="btn btn-primary" style="margin-top: 10px;">Bắt đầu Định giá Ngay</a>
+    <p class="hero-subtitle">Đồ án Học phần: "Website dự đoán Giá nhà tại Hà Nội năm 2020".</p>
+    <a href="/predict" class="btn btn-primary" style="margin-top: 10px; background: skyblue;">Bắt đầu Định giá Ngay</a>
 </div>
 
 <!-- Stats Grid -->
@@ -18,11 +18,11 @@
     </div>
     <div class="stat-card">
         <div class="stat-value">{{ stats.best_r2 }}</div>
-        <div class="stat-label">Hệ số xác định R² (Stacking)</div>
+        <div class="stat-label">Hệ số xác định R² ({{ stats.best_r2_pipeline }})</div>
     </div>
     <div class="stat-card">
         <div class="stat-value">{{ stats.best_mae }} Tỷ</div>
-        <div class="stat-label">Sai số tuyệt đối trung bình (MAE)</div>
+        <div class="stat-label">Sai số tuyệt đối trung bình MAE ({{ stats.best_mae_pipeline }})</div>
     </div>
 </div>
 
@@ -75,3 +75,4 @@
     </div>
 </div>
 {% endblock %}
+

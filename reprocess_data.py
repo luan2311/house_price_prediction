@@ -128,11 +128,18 @@ def main():
     print(f"Số dòng sau lọc outlier:   {so_dong_sau}")
     print(f"Đã loại bỏ: {so_dong_truoc - so_dong_sau} dòng ({(so_dong_truoc - so_dong_sau)/so_dong_truoc*100:.2f}%)")
 
-    # 6. Chọn cột mô hình và One-hot encoding
-    print("\nĐang thực hiện One-Hot Encoding...")
+    # 6. Chọn cột mô hình, loại trùng và One-hot encoding
+    print("\nĐang chuẩn bị dữ liệu mô hình và loại bỏ dòng trùng...")
     cot_bo = ['Ngày', 'Địa chỉ', 'Huyện', 'Giá/m2', 'Gia_m2_trieu']
     df_model = df.drop(columns=cot_bo).copy()
 
+    duplicate_count = df_model.duplicated().sum()
+    print(f"Số dòng trùng lặp theo bộ đặc trưng mô hình: {duplicate_count} dòng")
+    if duplicate_count > 0:
+        df_model = df_model.drop_duplicates().reset_index(drop=True)
+        print(f"Kích thước sau khi loại trùng: {df_model.shape[0]} dòng, {df_model.shape[1]} cột")
+
+    print("\nĐang thực hiện One-Hot Encoding...")
     cot_chu = ['Quận', 'Loại hình nhà ở', 'Giấy tờ pháp lý']
     df_encoded = pd.get_dummies(df_model, columns=cot_chu, drop_first=True)
     df_encoded = df_encoded.astype({c: int for c in df_encoded.columns if df_encoded[c].dtype == bool})
