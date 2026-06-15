@@ -4,16 +4,16 @@ Mô hình được tối ưu và chọn làm chính thức (MAE): Base (Best R2/
 Chế độ xử lý target: log
 
 CHỈ SỐ TRÊN TEST SET:
- - R2 Score: 0.53738
- - MAE: 0.69332 tỷ đồng
- - RMSE: 0.90392 tỷ đồng
- - MAPE: 20.5060%
- - MedAE: 0.54102 tỷ đồng
- - Mean Bias: 0.09100 tỷ đồng
- - Median Residual: -0.00142 tỷ đồng
+ - R2 Score: 0.60486
+ - MAE: 1.57703 tỷ đồng
+ - RMSE: 3.10739 tỷ đồng
+ - MAPE: 29.2965%
+ - MedAE: 0.78709 tỷ đồng
+ - Mean Bias: 0.28919 tỷ đồng
+ - Median Residual: -0.08774 tỷ đồng
 
 === PHÂN TÍCH THEO PHÂN KHÚC GIÁ ===
                   Phân khúc  Số mẫu      MAE  MAPE (%)     RMSE  Median residual  Mean residual
-           Thấp (< 2.90 tỷ)    2133 0.575318 27.829160 0.751607        -0.393393      -0.450798
-Trung bình (2.90 - 4.00 tỷ)    2183 0.532674 15.631827 0.675178        -0.068979      -0.107570
-            Cao (> 4.00 tỷ)    2126 0.976666 18.163572 1.200403         0.817488       0.838462
+           Thấp (< 3.15 tỷ)    2772 0.783410 37.239164 1.537982        -0.456845      -0.651051
+Trung bình (3.15 - 4.90 tỷ)    2780 0.827316 21.318281 1.211826        -0.124812      -0.285037
+            Cao (> 4.90 tỷ)    2772 3.122537 29.355007 5.015715         1.323746       1.805329

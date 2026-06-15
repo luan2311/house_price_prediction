@@ -1,5 +1,47 @@
 // Client-side interactions for Web_NhaHaNoi
 
+// Hàm định dạng giá tiền bằng Javascript đồng bộ với backend Python
+function formatPriceJS(tyVnd) {
+    if (tyVnd < 1) {
+        const trieu = Math.round(tyVnd * 1000);
+        return `${trieu} triệu VNĐ`;
+    }
+    const tyNguyen = Math.floor(tyVnd);
+    const leTrieu = Math.round((tyVnd - tyNguyen) * 1000);
+    
+    if (leTrieu >= 1000) {
+        return `${tyNguyen + 1} tỷ VNĐ`;
+    }
+    if (leTrieu > 0) {
+        return `${tyNguyen} tỷ ${leTrieu} triệu VNĐ`;
+    }
+    return `${tyNguyen} tỷ VNĐ`;
+}
+
+// Hàm chạy hiệu ứng số tăng dần sử dụng requestAnimationFrame
+function animateValue(start, end, duration, onUpdate, onComplete) {
+    const startTime = performance.now();
+    
+    function update(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        
+        // Easing: easeOutQuad (chạy nhanh lúc đầu và chậm dần về sau)
+        const ease = progress * (2 - progress);
+        
+        const currentValue = start + (end - start) * ease;
+        onUpdate(currentValue);
+        
+        if (progress < 1) {
+            requestAnimationFrame(update);
+        } else {
+            if (onComplete) onComplete();
+        }
+    }
+    
+    requestAnimationFrame(update);
+}
+
 document.addEventListener('DOMContentLoaded', function() {
     const predictForm = document.getElementById('predict-form');
     if (predictForm) {
@@ -59,14 +101,27 @@ document.addEventListener('DOMContentLoaded', function() {
                 submitBtn.textContent = 'DỰ BÁO GIÁ';
 
                 if (data.success) {
-                    // Hiển thị kết quả thành công
-                    resultTy.textContent = `${data.price_ty.toFixed(4)} tỷ đồng`;
-                    resultText.textContent = `Quy đổi: ${data.formatted_price}`;
+                    // Khởi tạo các giá trị hiển thị ban đầu
+                    resultTy.textContent = '0.0000 tỷ đồng';
+                    resultText.textContent = 'Quy đổi: 0 triệu VNĐ';
                     resultMeta.textContent = `(Sử dụng mô hình: ${data.model_used})`;
-                    
                     resultBox.style.display = 'block';
-                    // Hiệu ứng cuộn nhẹ xuống vùng hiển thị kết quả
+                    
+                    // Hiệu ứng cuộn nhẹ xuống vùng kết quả
                     resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    
+                    // Kích hoạt hiệu ứng chạy số trong 1.2 giây
+                    animateValue(0, data.price_ty, 1200, 
+                        (currentVal) => {
+                            resultTy.textContent = `${currentVal.toFixed(4)} tỷ đồng`;
+                            resultText.textContent = `Quy đổi: ${formatPriceJS(currentVal)}`;
+                        }, 
+                        () => {
+                            // Đảm bảo con số cuối cùng khớp chính xác tuyệt đối với phản hồi từ backend
+                            resultTy.textContent = `${data.price_ty.toFixed(4)} tỷ đồng`;
+                            resultText.textContent = `Quy đổi: ${data.formatted_price}`;
+                        }
+                    );
                 } else {
                     showError(`Lỗi hệ thống: ${data.error}`);
                 }
